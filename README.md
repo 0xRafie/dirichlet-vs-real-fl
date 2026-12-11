@@ -1,7 +1,7 @@
 # Dirichlet Benchmarks Are Unreliable for Choosing Post-Hoc Adaptation Strategies at Unseen Institutions in Federated Medical Imaging
 
-Danish Rafie Ekaputra, Fadhel Iqbal Hidayatullah, Regina Avril Putri P., Keira Myeisharinna Putri P.
-Department of Statistics, Institut Teknologi Sepuluh Nopember, Surabaya, Indonesia
+**Danish Rafie Ekaputra, Fadhel Iqbal Hidayatullah, Regina Avril Putri P., Keira Myeisharinna Putri P.**<br>
+*Department of Statistics, Institut Teknologi Sepuluh Nopember, Surabaya, Indonesia*
 
 Code, results and paper source for our group paper in the Cloud Computing course (topic: federated learning on
 non-IID data).
