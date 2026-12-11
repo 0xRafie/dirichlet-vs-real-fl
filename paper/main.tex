@@ -1,0 +1,811 @@
+
+
+% TCC Group 1 paper. Base: IEEE Conference Template (IEEEtran, conference_101719).
+% Ported 26 Nov 2026 from the Google Doc tab "Related Work (W11)" (snapshot backup/doc-2026-11-26-pre-latex.json)
+% and revised for the 27 W12 comments of Pak Syukron (feedback/feedback_3_W12_dengan-komentar.docx).
+% Change log per comment: notes/revisi-feedback3.md. Red text = placeholder or plan, to be replaced.
+% Terms (fixed, see Sec. I and III-A): institution = data owner (hospital or clinic); client = participant in
+% federated training; target institution = the institution that joins after training; synthetic client = client
+% made by a Dirichlet split. American spelling throughout.
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,shapes.geometric}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\BA}{\mathrm{BA}}
+
+\begin{document}
+
+\title{Dirichlet Benchmarks Are Unreliable for Choosing Post-Hoc Adaptation Strategies at Unseen Institutions in
+Federated Medical Imaging}
+
+\author{
+\IEEEauthorblockN{Danish Rafie Ekaputra}
+\IEEEauthorblockA{\textit{Department of Statistics}\\
+\textit{Institut Teknologi Sepuluh Nopember}\\
+Surabaya, Indonesia\\
+NRP 5052231024}
+\and
+\IEEEauthorblockN{Fadhel Iqbal Hidayatullah}
+\IEEEauthorblockA{\textit{Department of Statistics}\\
+\textit{Institut Teknologi Sepuluh Nopember}\\
+Surabaya, Indonesia\\
+NRP 5052231009}
+\and
+\IEEEauthorblockN{Regina Avril Putri P.}
+\IEEEauthorblockA{\textit{Department of Statistics}\\
+\textit{Institut Teknologi Sepuluh Nopember}\\
+Surabaya, Indonesia\\
+NRP 5052231021}
+\and
+\IEEEauthorblockN{Keira Myeisharinna Putri P.}
+\IEEEauthorblockA{\textit{Department of Statistics}\\
+\textit{Institut Teknologi Sepuluh Nopember}\\
+Surabaya, Indonesia\\
+NRP 5052231006}
+}
+
+\maketitle
+
+\begin{abstract}
+An institution that joins a federation after training must decide, with few local labels, whether to keep the global
+model, fine-tune it, or train a local classifier. One natural way for the federation operator to make this choice is to
+simulate it on Dirichlet splits of the pooled source data. We test whether such a choice holds at a real held-out
+institution. Using leave-one-institution-out evaluation with frozen DINOv2 features and linear heads, we compare five
+adaptation strategies on Fed-ISIC2019 dermoscopy (four institutions), GDRBench fundus grading (seven domains), and
+Camelyon17-WILDS histopathology (five hospitals with identical class balance). On Fed-ISIC2019, the Dirichlet benchmark
+always chooses the global head. This costs less than 0.5 points of balanced accuracy at three institutions up to 128
+labels, but not at New York, where the global head stays at 42.1\% while a local head trained on 512 labels reaches
+62.6\%; from 256 labels on, the error spreads to the other institutions. Changing $\alpha$ or the number of synthetic
+clients does not remove this error, and a benchmark built from the two or three real source institutions does worse.
+Mean regret reaches 2.4 points on GDRBench and 6.6 points on Camelyon17-WILDS, and the benchmark misplaces the label
+budget at which local training overtakes the global head for 2 of 4, 6 of 7, and 4 of 5 target institutions. On
+Fed-ISIC2019, always fine-tuning gives lower regret than the benchmark from 64 labels onward, so a fixed rule is a
+safer default than a Dirichlet benchmark.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Federated learning, Dirichlet partition, benchmark validity, model selection, medical image classification
+\end{IEEEkeywords}
+
+% ============================================================================
+\section{Introduction}
+Federated learning (FL) lets hospitals train a shared model without centralizing patient images
+\cite{mcmahan2017,li2025healthcarefl}. In cross-silo deployments, institutions differ in class prevalence, scanners,
+and patient demographics \cite{guan,huang2024tpami}. When a new \emph{target institution} joins after training, it can
+deploy the global model unchanged, fine-tune it, or train a local classifier alone \cite{kazlouski,tan}. Because
+clinical annotation demands specialist review and standardized labeling instructions
+\cite{huang2023sslmed,radsch2023labelling}, it has to make this choice with only a small number of labeled images.
+
+With so few labels, the target institution cannot reliably compare adaptation strategies on its own data. One option
+is to let the federation operator make the choice on a benchmark built from the participating institutions' data.
+Because few public medical datasets preserve institution boundaries \cite{flamby,bujotzek}, the simplest way to build
+such a benchmark is the one FL research already uses to compare training algorithms: pool the source images and divide
+them into \emph{synthetic clients} by sampling class proportions from a Dirichlet distribution with concentration
+parameter $\alpha$ \cite{hsu2019}. Changing $\alpha$ sets the level of label imbalance without any site metadata, and
+recent benchmarks use this protocol for general and class-imbalanced medical imaging
+\cite{jimenez2026noniid,zhou2026medflbench,chen2026imbalancedfl}. This is the procedure we evaluate.
+
+However, a Dirichlet split does not reproduce all the differences between real institutions. It controls label
+proportions, but synthetic clients are drawn from pooled source images rather than defined by institution boundaries.
+Real institutions also differ in imaging devices, protocols, and patient populations, and such feature differences
+affect performance in medical FL \cite{feng2023spfl,yan2023sslfl}. Natural-partition benchmarks and comparisons with
+synthetic partitions suggest that label-based simulations do not fully represent these differences
+\cite{flamby,yuan2022generalization,vahidian}. A recent review therefore recommends natural splits as the primary evaluation
+setting and Dirichlet splits for controlled analysis \cite{nguyen2026review}.
+
+Earlier work has made synthetic clients more realistic, for example by matching clinical label statistics
+\cite{hoepp}, and has compared FL methods on held-out or heterogeneous medical clients
+\cite{yuan2023csac,zhou2024pppml}. None of these studies tests whether an adaptation strategy chosen on a synthetic
+benchmark is still the best choice at a real target institution. Alekseenko et al.\ come closest: they showed that
+validation inside a federation can select training checkpoints that fail at unseen institutions \cite{alekseenko}. We
+instead study the choice of a post-hoc adaptation strategy, made on a Dirichlet benchmark under a local label budget.
+
+We ask how often a strategy chosen on a Dirichlet benchmark of the source institutions fails at an unseen target
+institution, and whether the benchmark predicts the label budget that institution needs. Because synthetic clients
+share the pooled image appearance of the source institutions, we expect the benchmark to favor the global model and to
+overestimate the \emph{crossover budget}, the number of labels at which purely local learning overtakes it. We test
+this with leave-one-institution-out evaluation and balanced-accuracy \emph{regret} on Fed-ISIC2019 dermoscopy
+\cite{flamby}, and repeat the study with an adapted protocol (Section~\ref{sec:replication}) on GDRBench fundus grading
+\cite{che2023gdrbench} and Camelyon17-WILDS histopathology \cite{wilds}. Our contributions are:
+\begin{enumerate}
+\item A leave-one-institution-out protocol that tests whether an adaptation strategy chosen on a Dirichlet benchmark
+holds at a held-out institution, measured by regret, selection error, and the crossover budget.
+\item Evidence from three imaging modalities that the benchmark is unreliable: it misplaces most crossover budgets,
+and on Fed-ISIC2019 its regret comes from New York up to 128 labels and spreads to the other institutions from 256
+labels on. Changing $\alpha$ or the number of synthetic clients does not remove these errors.
+\item A practical rule: on Fed-ISIC2019, always fine-tuning gives lower regret than following the benchmark once 64
+local labels are available.
+\end{enumerate}
+
+% ============================================================================
+\section{Related Work}
+
+\subsection{Simulating Data Differences in Federated Learning}
+
+Non-IID data in FL is usually described as differences in class proportions and feature distributions across clients
+\cite{lu2024survey}. Since most public datasets lack client boundaries, early FL experiments gave each client only a
+few classes \cite{mcmahan2017}, and Hsu et al.\ later drew class proportions from a Dirichlet distribution so that the
+imbalance can be set continuously \cite{hsu2019}. NIID-Bench turned this Dirichlet label split into a standard test
+bed, with a concentration of 0.5 as its default, and found that no FL algorithm wins in every partition setting
+\cite{li2022niidbench}. Later comparisons report the same \cite{jimenez2026noniid}, and a recent review compares
+methods for generalization under such heterogeneous data \cite{mora2024flgen}. A second line of benchmarks keeps real
+client boundaries instead: LEAF groups data by the user who produced it \cite{caldas2018leaf}, and FedScale collects
+datasets with real-world client splits \cite{lai2022fedscale}, although large-scale studies of such heterogeneity
+focus mainly on non-medical tasks \cite{abdelmoniem2023heterogeneity}. Other work moves simulations closer to real
+clients, either by measuring client variation through data subspaces \cite{vahidian} or by matching regional label
+statistics in a clinical task \cite{hoepp}. We therefore audit this label-based split rather than propose another partitioner.
+
+\subsection{Federated Learning for Medical Imaging}
+
+Evidence on FL in medical imaging \cite{guan} comes from three kinds of studies. Multi-institution deployments in
+COVID-19 screening, histopathology, and CT prognosis capture real institution effects
+\cite{soltan2024lancetfl,ogierduterrail2023tnbc,haggenmuller,hosseini2023histo,feng2024gastric}, but their private
+cohorts cannot be rerun under controlled conditions. Most methodological studies instead split pooled public data into
+synthetic clients \cite{bujotzek,li2025healthcarefl}, and recent dermoscopy and imbalanced-classification benchmarks do
+so with a Dirichlet distribution \cite{zhou2026medflbench,chen2026imbalancedfl}. Pooling removes the scanner and
+protocol differences that domain-aware FL methods are designed to handle \cite{feng2023spfl,yan2023sslfl}.
+Natural-partition benchmarks sit between the two: FLamby keeps the real institutions of Fed-ISIC2019 \cite{flamby},
+and Manthe et al.\ benchmark brain tumor segmentation on the natural FeTS partitions \cite{manthe}. Because deployments
+cannot be rerun, we study the question on public datasets with real institution labels, including fundus grading, where
+FL has also been applied \cite{mohan2023drfl}.
+
+\subsection{Adapting to New or Unseen Clients}
+
+Methods for new or unseen clients differ in what they assume about local labels. Federated domain generalization
+assumes no labels at the new site and deploys the global model unchanged: bilateral-proxy regularization
+\cite{lai2025feddg}, semantic calibration \cite{yuan2023csac}, and FedDAG \cite{che2025feddag} train such models, and
+FedDAG is evaluated leave-one-institution-out on Fed-ISIC2019. Personalized FL assumes the opposite: every client holds
+labels during training \cite{tan} and adjusts the shared model locally, for example by mixing it with a local
+nearest-neighbor memory \cite{marfoq2022} or by building the last layer from class means of pretrained features
+\cite{legate2023}. IOP-FL extends personalization to outside clients without using their labels \cite{jiang2023iopfl}.
+A target institution that joins later usually sits between these two cases, because it can label a small number of
+images, and on tabular medical data its local sample size decides when local training overtakes a federated model
+\cite{kazlouski}.
+
+Frozen foundation features such as DINOv2 \cite{dinov2} make this middle case cheap to study, because only a small
+classifier on top has to be adapted. That classifier can be trained from scratch, or fine-tuned with an L2-SP penalty
+that keeps it close to the source weights \cite{li2018l2sp}. Fine-tuning is also the usual transfer-learning default in
+medical image classification \cite{davila2024finetune}, and federated pathology work adapts shared features to each
+site with deep feature prompts \cite{cong2026feddfp}. From these lines of work we take five post-hoc strategies as
+fixed candidates: Global, the unchanged federated head; Fine-tune with L2-SP \cite{li2018l2sp}; Global + kNN, following
+kNN-Per \cite{marfoq2022}; Local NCM, a class-mean classifier as in \cite{legate2023}; and Local head, a new linear head
+trained only on target labels. We do not propose a new strategy; we study how the choice among these five is made.
+
+\subsection{Benchmark Validity and Model Selection}\label{sec:rw-validity}
+
+Evaluation choices can change which method looks best. Gulrajani and Lopez-Paz argued that a domain generalization
+algorithm is incomplete without a model selection rule, and compared practical rules against oracle selection on the
+test domain \cite{domainbed}. Our setting has the same structure: the best strategy at the held-out institution is the
+oracle, the strategy chosen on a Dirichlet benchmark is the selection rule under test, and regret is the balanced
+accuracy lost by following that rule.
+
+Whether a ranking carries over to a new distribution depends on the shift. Miller et al.\ found that
+out-of-distribution accuracy follows in-distribution accuracy closely for many natural-image shifts, but much less so
+on Camelyon17-WILDS, where hospitals differ mainly in staining and imaging \cite{miller2021line}. This gives a prior
+expectation that benchmark rankings transfer least well in our histopathology replication. In medical imaging more
+generally, hospital and acquisition shifts cause performance drift and weaken in-distribution indicators of
+out-of-distribution performance \cite{yang2024limits,roschewitz2023drift}. In federated surgical AI, the checkpoint
+selected on validation data from participating hospitals differed from the one selected on a held-out client in 38 of
+46 runs \cite{alekseenko}.
+
+The closest evidence on synthetic partitions comes from Yuan et al., who separated the out-of-sample gap from the
+participation gap, the drop on clients that never took part in training, and showed that naturally and synthetically
+partitioned datasets behave differently, so the way clients are synthesized matters \cite{yuan2022generalization}.
+Their study asks how well a trained model generalizes on non-medical tasks, not which adaptation a new client should
+choose. Diagnostics of distribution shift add that correcting label shift alone leaves covariate-shift errors in place
+\cite{cai2026shift}, which suggests that a split varying only labels misses part of the shift between institutions.
+Recent medical and personalized FL benchmarks rank training algorithms across heterogeneous splits
+\cite{zhou2026medflbench,matsuda2024pflbench,huang2024tpami}. In our literature search,\footnote{Scopus, arXiv, and
+Semantic Scholar, searched in November 2026 for combinations of federated learning, Dirichlet or synthetic partition,
+natural partition, unseen or new client, and model selection, plus papers citing \cite{hoepp} and \cite{kazlouski}.} we
+found no study that compares post-hoc adaptation strategies for an institution outside training, measures how often a
+Dirichlet benchmark picks the wrong one, or reports the balanced-accuracy regret this costs.
+
+% ============================================================================
+\section{Methodology}\label{sec:method}
+
+\subsection{Problem Setup}\label{sec:setup}
+
+We use \emph{institution} for a hospital or clinic that holds data, and \emph{client} for a participant in federated
+training; one institution can contribute several clients. Let $\mathcal{I}$ be the set of institutions. Fed-ISIC2019
+has four: Barcelona, Vienna, Queensland, and New York \cite{flamby}. Vienna contributes three of the six FLamby clients,
+one per acquisition device (Table~\ref{tab:data}). Images of the same class differ across devices and
+institutions (Fig.~\ref{fig:examples}). In each fold, one institution $t \in \mathcal{I}$ is the target institution,
+and the remaining institutions $\mathcal{I}_s = \mathcal{I} \setminus \{t\}$ form the source federation, following
+the leave-one-domain-out protocol of Gulrajani and Lopez-Paz \cite{domainbed} and the leave-one-institution-out
+Fed-ISIC2019 evaluation of Che et al.\ \cite{che2025feddag}. The three Vienna clients always leave together so that
+no source client shares an institution with $t$ \cite{che2025feddag}. The source federation therefore has five, three,
+five, or five real clients, depending on the fold (Fig.~\ref{fig:design}). Each device stays a separate client, as in
+the FLamby benchmark \cite{flamby}.
+
+The images of $t$ are divided into a label pool $P_t$ and a test set $T_t$ with the official FLamby split
+\cite{flamby}. A labeled set $L_t \subset P_t$ of $n$ images is drawn at random from the pool without class balancing,
+as in the realistic few-shot setting of Silva-Rodr\'iguez et al.\ \cite{silva2025}. The budget $n$ takes values in
+$\mathcal{N} = \{0, 8, 16, 32, 64, 128, 256, 512\}$, extending the per-class budgets $\{1, 2, 4, 8, 16\}$ of
+\cite{silva2025} so that the crossover in Section~\ref{sec:measures} can be observed. The smallest pool, New York,
+holds 655 images, so every budget is available at every target institution. The test set $T_t$ is never used to
+choose a strategy or a hyperparameter.
+
+The institutions do not share the same label space. New York holds only three of the eight classes (melanoma,
+melanocytic nevus, and benign keratosis) and has 164 test images, while Queensland has only three vascular-lesion
+images in total. Because rare classes can be absent from $L_t$ at small $n$, Local NCM and Local head mask unobserved
+classes and give them zero recall, whereas Global, Fine-tune, and Global + kNN keep predicting them through the global
+head $g$. Part of the small-budget ranking can therefore reflect class coverage rather than adaptation quality. With $n = 8$,
+$L_t$ contains on average 2.4 (Vienna) to 4.2 (Queensland) of the eight classes and from $n = 128$ on at least 6.3;
+the New York data hold only three classes, all present from $n = 32$.
+
+A frozen DINOv2 encoder \cite{dinov2} maps each image to a feature vector once, and all strategies operate on these
+features. Performance is measured with balanced accuracy in percentage points (0--100), the Fed-ISIC2019 metric in
+FLamby \cite{flamby}:
+\begin{equation}
+\BA = \frac{100}{|\mathcal{C}_T|} \sum_{c \in \mathcal{C}_T} \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FN}_c},
+\label{eq:ba}
+\end{equation}
+where $\mathcal{C}_T$ is the set of classes present in the test set and $\mathrm{TP}_c$ and $\mathrm{FN}_c$ are the
+true positives and false negatives of class $c$. At New York, balanced accuracy therefore averages over three classes
+only.
+
+\textit{Data and licences:} All three datasets are public, and no new patient data were collected for this study.
+Fed-ISIC2019 is derived from the ISIC 2019 challenge data and is distributed under CC BY-NC 4.0 \cite{flamby}.
+Camelyon17-WILDS is distributed through the WILDS benchmark under CC0 1.0 \cite{wilds}. GDRBench collects eight public
+fundus datasets, of which we use seven; each keeps its own terms of use, and we obtained them through the access
+guide of Che et al.\ \cite{che2023gdrbench}.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, thin, rounded corners=1pt, align=center, inner sep=3pt, fill=white},
+  grp/.style={draw, thin, dashed, inner sep=6pt},
+  arr/.style={-{Stealth[length=4pt]}, thin},
+  lab/.style={font=\footnotesize\bfseries, anchor=south west, inner sep=1pt},
+  bench/.style={box, fill=blue!7},
+  realb/.style={box, fill=orange!12},
+  ctrlb/.style={box, fill=black!8},
+  data/.style={draw, thin, cylinder, shape border rotate=90, aspect=0.18, align=center, inner sep=3pt}
+]
+% benchmark path
+\node[data, fill=blue!7, text width=2.5cm] (src) at (1.5,0) {Source $\mathcal{I}_s$\\ (real clients)};
+\node[bench, text width=3.3cm] (dir) at (5.3,0) {Dirichlet split:\\ $K=10$, $\mathrm{Dir}(\alpha)$};
+\node[bench, text width=3.2cm] (hold) at (9.2,0) {Hold out $f \in F_b$;\\ FedAvg $\rightarrow g_b$;\\ adapt on $n$ labels};
+\node[bench] (sb) at (9.2,-1.75) {$S_b(m,n) \rightarrow \hat m_b(n),\ n^\star_b$};
+\draw[arr] (src.east) -- (dir.west); \draw[arr] (dir.east) -- (hold.west);
+\draw[arr] (hold) -- (sb);
+% real path
+\node[realb, text width=2.9cm] (real) at (13.7,1.0) {Real clients, FedAvg $\rightarrow g_s$};
+\node[realb, text width=3.1cm] (tgt) at (13.7,-0.25) {Target $t$:\\ $L_t$ ($n$ labels), $T_t$ (test)};
+\node[realb] (r) at (13.7,-1.75) {$R(m,n) \rightarrow m^\star(n),\ n^\star_R$};
+\node[realb, text width=1.9cm] (fix) at (16.9,-1.75) {Fixed rule:\\ always Fine-tune};
+\draw[arr] (real) -- (tgt);
+\draw[arr] (tgt) -- (r);
+% frames
+\node[grp, fit=(src)(dir)(hold)(sb)] (gb) {};
+\node[lab] at (gb.north west) {Benchmark path (source only)};
+\node[grp, fit=(real)(tgt)(r)(fix)] (gr) {};
+\node[lab] at (gr.north west) {Real path};
+% encoder
+\node[ctrlb, text width=2.1cm] (enc) at (-1.9,0) {Frozen DINOv2\\ ViT-S/14 encoder\\ (all images)};
+\draw[arr] (enc.east) -- (src.west);
+% strategies
+\foreach \i/\s in {0/Global, 1/Fine-tune, 2/Global + kNN, 3/Local NCM, 4/Local head}{
+  \node[box, fill=green!8, minimum width=2.0cm, minimum height=0.45cm] (m\i) at (6.6+2.3*\i,2.55) {\s};}
+\node[grp, fit=(m0)(m4), inner sep=4pt] (strat) {};
+\node[lab] at (strat.north west) {Adaptation strategies $\mathcal{M}$};
+\draw[arr] (strat.south -| hold.north) -- (hold.north);
+\draw[arr] (strat.south -| real.north) -- (real.north);
+\draw[arr] (tgt.east) -| node[pos=0.75, right, font=\scriptsize] {$L_t$} (fix.north);
+% comparison
+\node[box, text width=8.2cm] (cmp) at (11.5,-3.6) {Compare per $n$: regret $\rho_b(n)$, error $E_b(n)$, $\tau(n)$, and $n^\star_b$ vs.\ $n^\star_R$};
+\draw[arr] (sb.south) -- (sb.south |- cmp.north);
+\draw[arr] (r.south) -- (r.south |- cmp.north);
+\draw[arr] (fix.south) |- (cmp.east);
+\end{tikzpicture}}
+\caption{Design of one leave-one-institution-out fold. Benchmarks are built from the source institutions
+$\mathcal{I}_s$ and train $g_b$; the real path trains $g_s$ on the real source clients and scores every strategy
+at the target institution $t$.}
+\label{fig:design}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Fed-ISIC2019 clients and institutions with the official FLamby train and test split \cite{flamby}.}
+\label{tab:data}
+\centering
+\footnotesize
+\begin{tabular}{clrr}
+\toprule
+Client & Institution (device) & Train & Test \\
+\midrule
+0 & Barcelona & 9,930 & 2,483 \\
+1 & Vienna (MoleMax HD) & 3,163 & 791 \\
+2 & Vienna (DermLite FOTO) & 2,691 & 672 \\
+5 & Vienna (Heine Dermaphot) & 351 & 88 \\
+3 & Queensland & 1,807 & 452 \\
+4 & New York & 655 & 164 \\
+\midrule
+ & Total & 18,597 & 4,650 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/isic_nv_grid.jpg}\\[1pt]
+{\footnotesize\setlength{\tabcolsep}{0pt}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+Barcelona & Vienna 1 & Vienna 2 & Vienna 3 & Queensland & New York
+\end{tabular*}}
+\caption{Three randomly drawn melanocytic nevus images (rows) from each Fed-ISIC2019 client (columns)
+\cite{flamby}; Vienna 1--3 are the MoleMax HD, DermLite FOTO, and Heine Dermaphot devices. The same class varies in
+scale, color, and artifacts such as hair, rulers, and dark corners across devices and institutions. Images: ISIC Archive, CC BY-NC.}
+\label{fig:examples}
+\end{figure}
+
+\subsection{Benchmark Construction}\label{sec:benchmarks}
+
+Every benchmark is built from the source institutions only. A benchmark $b$ is a set of clients, and each client is
+held out in turn as a stand-in for the target institution while a global head is trained on the remaining clients of
+$b$. Let $F_b$ denote the set of held-out clients of $b$. Two global heads are kept separate: the benchmark head $g_b$
+is trained with FedAvg \cite{mcmahan2017} on the non-held-out clients of $b$, and the source head $g_s$ is trained with
+FedAvg on the real clients of $\mathcal{I}_s$. Strategies are scored with $g_b$ on the benchmark and with $g_s$ at the
+target institution, because a real target institution receives the model of the real federation. Each held-out
+synthetic client is split 80:20 into a label pool and a test set, stratified by class, matching the FLamby ratio.
+
+This design changes two things at once between the benchmark and the target. The appearance of the data changes, which
+is the effect we want to measure, but so does the federation behind the global head: $g_b$ is trained on nine
+synthetic clients of fairly even size, each holding a mix of all source institutions, whereas $g_s$ is trained on three
+to five real clients of very different size. Differences in client count and FedAvg aggregation weights can therefore
+explain part of the gap between $S_b$ and $R$. We do not run a control that separates the two effects, such as scoring
+the benchmark strategies with $g_s$ or training $g_b$ on as many clients as the real federation, so our results show
+that the benchmark as a whole is unreliable, not which of the two differences causes it.
+
+Two selection rules are compared.
+
+\textit{Dirichlet benchmark:} Only the official FLamby training splits of $\mathcal{I}_s$ are pooled and divided into
+$K = 10$ synthetic clients whose class proportions follow a symmetric Dirichlet distribution with $\alpha = 1.0$
+\cite{hsu2019,li2022niidbench,zhou2026medflbench}, matching common imbalanced medical FL partitions
+\cite{chen2026imbalancedfl}. Every synthetic client is held out once and receives at least 650 images so its 80\% pool
+holds at least 512. With $K = 10$, this floor holds in every fold, including the smallest source pool of 12,392 images
+when Vienna is the target. Because $K$ sets both the size of each held-out
+client and the number of clients behind $g_b$, Section~\ref{sec:ablation} also tests $K = 5$, $K = 12$, and $K$
+matched to the real source federation. At small
+$\alpha$ (especially $\alpha = 0.1$), reallocating images from the largest clients to meet the 650-image floor
+moderates the realized label skew relative to an unconstrained Dirichlet draw. The sensitivity analysis replaces
+$\alpha$ with $0.5$, a standard non-IID benchmark value \cite{li2022niidbench}, and with $0.1$ and $100$, the strongly
+heterogeneous and nearly identical settings of Legate et al.\ \cite{legate2023}.
+
+\textit{Fixed rule:} The target institution always applies Fine-tune, the standard transfer-learning default in medical
+image classification \cite{davila2024finetune}, without running any benchmark. A benchmark is useful only if it beats
+this rule.
+
+Neither rule uses real institution boundaries inside the source federation. A third rule that holds out one real
+source institution at a time within $\mathcal{I}_s$ would be the natural positive control, but we did not evaluate
+it. Our results therefore show that the Dirichlet benchmark is unreliable, not that a benchmark built on real
+boundaries would fix it.
+
+\subsection{Adaptation Strategies}\label{sec:strategies}
+
+The set $\mathcal{M}$ contains five adaptation strategies that a target institution can follow. Let $g$ denote the
+global linear head ($g_b$ on a benchmark and $g_s$ at the target institution), and let $L$ be a labeled set of $n$
+images. Global uses $g$ without changes. Fine-tune continues training $g$ on $L$ by minimizing the L2-SP objective
+$\mathcal{L}_{\mathrm{CE}}(\theta; L) + \frac{\mu}{2}\|\theta - \theta_g\|_2^2$, where $\theta$ denotes the linear-head
+parameters initialized at the global weights $\theta_g$ and $\mu > 0$ controls regularization \cite{li2018l2sp}.
+Global + kNN mixes the class probabilities of $g$ with those of a $k$-nearest-neighbor (kNN) classifier on $L$,
+$p(y \mid x) = (1 - \lambda)\, p_g(y \mid x) + \lambda\, p_{k\mathrm{NN}}(y \mid x)$, as in kNN-Per of Marfoq et al.\
+\cite{marfoq2022}. Local nearest class mean (Local NCM) computes the $\ell_2$-normalized centroid $\mu_c$ of features in
+$L$ for each observed class $c$ and predicts $p(y = c \mid x) \propto \exp(\gamma\,\hat{x}^\top \mu_c)$ with scale
+$\gamma = 10$ \cite{legate2023}. Local head trains a new linear head on $L$ only. Fine-tune and Local head weight the
+cross-entropy by the inverse square root of the class counts in $L$, whereas the FedAvg head uses the inverse class
+proportions of the clients it is trained on, as in FLamby \cite{flamby}.
+
+The first three strategies reuse the federation, and the last two use only local labels. Hyperparameters are chosen
+with the same $n$ images, because a target institution with few labels has no separate validation set \cite{silva2025}.
+For Fine-tune, $\mu \in \{0.01, 0.1, 0.5\}$ is selected on a random 20\% split of $L$, and the head is then retrained on
+all $n$ labels with the chosen $\mu$; when $n < 10$, or when $L$ holds a single class, $\mu$ is fixed at 0.1. At
+the target, $\mu = 0.01$ is chosen in 84\% of the draws at $n = 16$, where ties on the three-image validation split go
+to the first value, and in 62--75\% of the draws for $n \ge 32$. For Global + kNN, $k$ and $\lambda$ are chosen by leave-one-out on $L$, letting
+every labeled image serve once for validation. Every label used for adaptation or tuning counts toward $n$. At $n = 0$,
+only Global is possible.
+
+\subsection{Evaluation Metrics}\label{sec:measures}
+
+For a benchmark $b$, a strategy $m \in \mathcal{M}$, and a budget $n$, the benchmark score is the mean balanced
+accuracy across $F_b$, and the real score is the balanced accuracy at the target institution $t$:
+\begin{align}
+S_b(m, n) &= \frac{1}{|F_b|} \sum_{f \in F_b} \BA(m, n; f), \label{eq:scores}\\
+R(m, n) &= \BA(m, n; t), \label{eq:real}
+\end{align}
+where $\BA(m, n; f)$ denotes the balanced accuracy achieved by strategy $m$ at budget $n$ on client $f$. For each fold
+and training run, $S_b(m, n)$ is averaged over $F_b$ and the label draws of $L$, and $R(m, n)$ is averaged over the
+label draws. The benchmark then selects $\hat{m}_b(n)$, and the oracle strategy $m^\star(n)$ is the best strategy at
+the target institution, as in the oracle selection of Gulrajani and Lopez-Paz \cite{domainbed}:
+\begin{align}
+\hat{m}_b(n) &= \argmax_{m \in \mathcal{M}} S_b(m, n), \label{eq:select}\\
+m^\star(n) &= \argmax_{m \in \mathcal{M}} R(m, n). \label{eq:oracle}
+\end{align}
+The oracle uses target test performance and is reported only as a reference. It is not available for strategy selection
+in practice.
+
+The regret is the balanced accuracy lost by following the benchmark, and the selection error is the probability that
+this loss exceeds a tolerance $\delta$:
+\begin{align}
+\rho_b(n) &= R\big(m^\star(n), n\big) - R\big(\hat{m}_b(n), n\big), \label{eq:regret}\\
+E_b(n) &= \Pr\big[\rho_b(n) > \delta\big]. \label{eq:error}
+\end{align}
+The probability is taken over folds and training runs. Because balanced accuracy is in percentage points, the main
+tolerance is $\delta = 1$ percentage point, with sensitivity tolerances $\delta = 0.5$ and $\delta = 2$. A benchmark
+selection is reliable at budget $n$ when $\rho_b(n) \le \delta$. We also report the top-1 match rate,
+$\Pr[\hat{m}_b(n) = m^\star(n)]$, which checks exact agreement even when regret is small, and Kendall's rank
+correlation $\tau(n)$ between the rankings of $\mathcal{M}$ under $S_b$ and $R$, computed with tie correction over the
+five strategies (10 pairs). These selection measures are computed for $n > 0$, because at $n = 0$ only one strategy
+exists.
+
+The crossover budget is the smallest budget at which the better local strategy beats the global head:
+\begin{equation}
+n^\star_b = \min \Big\{ n \in \mathcal{N} : \max_{m \in \mathcal{M}_{\mathrm{loc}}} S_b(m, n) >
+S_b(\mathrm{Global}, n) \Big\},
+\label{eq:crossover}
+\end{equation}
+where $\mathcal{M}_{\mathrm{loc}}$ contains Local NCM and Local head. The real crossover $n^\star_R$ is defined in the
+same way with $R$. When no budget in $\mathcal{N}$ satisfies the condition, the crossover is reported as greater than
+512.
+
+Following multi-run benchmark reporting \cite{marks2025sslbench}, primary regret summaries average $\rho_b(n)$ across
+the four folds and report the mean $\pm$ standard deviation over the three training runs, whereas $E_b(n)$, top-1 match
+rate, and $\tau(n)$ aggregate over all fold-by-run outcomes (Section~\ref{sec:exp}). This standard deviation reflects
+training randomness only. The larger source of variation is the target institution itself: at $n = 512$, regret ranges
+from 0.90 points in Barcelona to 20.52 points in New York (Table~\ref{tab:crossover}). With four folds, we report
+per-institution regret with 95\% bootstrap intervals over label draws and benchmark units (2,000 resamples) instead
+of an interval over institutions, and we do not read differences in mean $\pm$ SD as significance tests.
+
+% ============================================================================
+\section{Experiments}\label{sec:exp}
+
+\subsection{Implementation Details}\label{sec:exp-setup}
+
+Table~\ref{tab:impl} lists the settings of the primary Fed-ISIC2019 experiments (Table~\ref{tab:data}) next to those of
+the two replications (Section~\ref{sec:replication}). All three use frozen DINOv2 ViT-S/14 features \cite{dinov2},
+extracted once per image, because self-supervised vision foundation features transfer across medical imaging domains
+without retraining the backbone at the target site \cite{huang2023sslmed,marks2025sslbench}, and because every strategy
+in $\mathcal{M}$ then acts on the same inputs.
+
+On Fed-ISIC2019, the FedAvg learning rate is chosen in every fold from $\{0.05, 0.5, 2.0\}$ by training on nine
+Dirichlet clients ($\alpha = 1.0$) and scoring the tenth, so no target image is used. The value 2.0 wins in all four
+folds. This choice has two weaknesses. It is made on the same kind of synthetic client that the benchmark scores on,
+which may favor Global on the benchmark, and 2.0 is the largest value in the grid, so a larger rate might have been
+better still. Choosing the rate on held-out real source institutions instead selects 0.5 in three folds, but 0.5 and
+2.0 differ there by at most 0.5 balanced-accuracy points. The settings of the local
+adaptation strategies are fixed before any experiment and never use the target test set. Each setting yields 12
+results (4 folds $\times$ 3 training runs).
+
+The replications differ from this protocol because they were set up with an earlier version of our FedAvg head (25
+rounds, a fixed learning rate of 0.05, and per-client inverse square-root class weights) and run on the full datasets
+on one T4 GPU. The Fed-ISIC2019 head was later revised to 100 rounds, a selected learning rate, and FLamby class
+weights, and the replications were not rerun with it. To keep the full-dataset runs within that budget, they also hold
+out three of the ten synthetic clients instead of all ten and use five label draws instead of ten. Their budget grid
+runs from 10 to 500 so that most target pools can supply every budget; IDRiD, whose pool holds 412 images, uses its full pool at $n = 500$. A client floor of 635 images
+keeps every 80\% pool at 508 or more, and on Camelyon17-WILDS each synthetic client keeps at least 30 images per class
+so that balanced accuracy is defined. Camelyon17-WILDS is split by slide, holding out two of the ten slides of each
+hospital (87:13 by patches); the split is not made by patient, and we did not check whether slides of one patient fall
+on both sides.
+
+\begin{table*}[!t]
+\caption{Protocol settings of the primary study and the two replications. All three use frozen DINOv2 ViT-S/14
+features~\cite{dinov2} ($224{\times}224$ input, $\ell_2$-normalized 384-d CLS token), Global + kNN with
+$k \in \{1, 3, 5, 7, 11, 15\}$ and $\lambda \in \{0.1, 0.25, 0.5, 0.75, 0.9\}$ chosen by leave-one-out, Local NCM with
+$\gamma = 10$, and Local head with 70 AdamW steps ($\mathrm{lr} = 0.03$, weight decay 0.01; mini-batches above 2,048
+labels in the replications).}
+\label{tab:impl}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\toprule
+Setting & Fed-ISIC2019 (primary)~\cite{flamby} & GDRBench (replication)~\cite{che2023gdrbench} & Camelyon17-WILDS (replication)~\cite{wilds} \\
+\midrule
+Task & Dermoscopy, 8 classes & Fundus, 5 DR grades & Histopathology, tumor vs.\ normal (50:50 in every hospital) \\
+Folds & 4 institutions (6 device clients) & 7 archive domains & 5 hospitals (10 slides each) \\
+Pool / test & 18,597 / 4,650 (official FLamby split) & 19,104 / 4,774 (80:20 per domain, stratified by class) & 394,796 / 61,158 (2 of 10 slides per hospital held out; 87:13 by patches) \\
+FedAvg head & 100 rounds $\times$ 2 epochs; SGD, momentum 0.9, batch 128, weight decay $10^{-4}$, lr decay 0.96 per round & 25 rounds $\times$ 2 epochs; same optimizer & 25 rounds $\times$ 2 epochs; same optimizer \\
+FedAvg lr & chosen per fold from $\{0.05, 0.5, 2.0\}$ (2.0 in all folds) & fixed at 0.05 & fixed at 0.05 \\
+FedAvg class weights & inverse class proportions of the pooled clients~\cite{flamby} & inverse square root, per client & inverse square root, per client \\
+Dirichlet benchmark & $K = 10$, floor 650, all 10 clients held out & $K = 10$, floor 635, 3 clients held out & $K = 10$, floor 635 ($\ge 30$ per class), 3 clients held out \\
+$\alpha$ grid & $\{0.1, 0.5, 1.0, 100\}$ & $\{0.1, 0.5, 1.0, 10\}$ & $\{0.1, 0.5, 1.0, 10\}$ \\
+Budgets $\mathcal{N}$ & $\{0, 8, 16, 32, 64, 128, 256, 512\}$ & $\{0, 10, 25, 50, 100, 250, 500\}^\dagger$ & $\{0, 10, 25, 50, 100, 250, 500\}$ \\
+Fine-tune (L2-SP) & $\mu$ from $\{0.01, 0.1, 0.5\}$ on 20\% of $L$ (0.1 when $n < 10$), then 60 AdamW steps on all of $L$ (lr 0.02) & same grid; 55 steps & same grid; 55 steps \\
+Repeats & 4 folds $\times$ 3 runs, 10 draws & 7 folds $\times$ 3 runs, 5 draws & 5 folds $\times$ 3 runs, 5 draws \\
+Compute & features on a T4 GPU; protocol on CPU, about 2.5 h with four folds in parallel & T4 GPU: 1.8 min features, 83.2 min protocol & T4 GPU: 16.1 min features, 334.1 min protocol \\
+\bottomrule
+\multicolumn{4}{@{}l@{}}{\scriptsize $^\dagger$IDRiD uses its full 412-image pool at $n = 500$.}
+\end{tabular}
+\end{table*}
+
+\begin{table}[!htb]
+\caption{Selection results per label budget $n$ on Fed-ISIC2019. Regret $\rho$ is averaged over the four folds and
+given as mean $\pm$ SD over three training runs; NY: regret at New York alone. Bold: lower mean regret.}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{r ccccc cc}
+\toprule
+ & \multicolumn{5}{c}{Dirichlet ($\alpha = 1.0$)} & \multicolumn{2}{c}{Fixed rule} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-8}
+$n$ & $\rho$ & NY & $E$ & top-1 & $\tau$ & $\rho$ & $E$ \\
+\midrule
+8 & \textbf{1.54 $\pm$ 0.63} & 6.15 & 0.25 & 0.75 & 0.73 & 3.67 $\pm$ 0.38 & 0.75 \\
+16 & \textbf{1.90 $\pm$ 0.14} & 7.62 & 0.25 & 0.75 & 0.67 & 5.96 $\pm$ 0.63 & 0.75 \\
+32 & \textbf{2.39 $\pm$ 0.35} & 9.55 & 0.25 & 0.75 & 0.52 & 4.12 $\pm$ 0.76 & 0.67 \\
+64 & 2.88 $\pm$ 0.23 & 11.23 & 0.25 & 0.50 & 0.42 & \textbf{1.93 $\pm$ 0.64} & 0.42 \\
+128 & 3.81 $\pm$ 0.15 & 14.95 & 0.25 & 0.42 & 0.27 & \textbf{1.57 $\pm$ 0.48} & 0.50 \\
+256 & 5.65 $\pm$ 1.10 & 18.27 & 0.58 & 0.08 & 0.08 & \textbf{3.14 $\pm$ 0.63} & 0.67 \\
+512 & 7.95 $\pm$ 1.13 & 20.52 & 0.75 & 0.00 & -0.07 & \textbf{4.81 $\pm$ 0.42} & 0.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main Results}\label{sec:results}
+
+Table~\ref{tab:main} summarizes the selection results, Table~\ref{tab:crossover} the crossover budgets, and
+Fig.~\ref{fig:scatter} compares the real score against the benchmark score of every strategy and budget. Following
+Gulrajani and Lopez-Paz \cite{domainbed}, the regret is first averaged over the four target institutions, and its
+standard deviation is taken over the three training runs. The benchmark always chose Global. This was right for three of the four institutions at
+small budgets and wrong for New York at every budget, and the benchmark overestimated the label budget at which a local
+model overtakes the global one.
+
+In absolute terms, the source head $g_s$ reaches a mean balanced accuracy of 44.0\% at the target institutions,
+against 55.1\% for $g_b$ on synthetic clients (Fig.~\ref{fig:scatter}), so a regret of 5.7 to 8.0 points at
+$n \ge 256$ is a large share of the accuracy that can be reached.
+
+\textit{Model selection:} The Dirichlet benchmark chooses Global at every budget and in every fold. This choice is
+correct in Barcelona, Vienna, and Queensland up to $n = 128$, where the regret stays below 0.5 points. In New York,
+fine-tuning already beats Global by 6.2 points with 8 labels, and regret reaches 20.5 points at $n = 512$, where Local
+head is best (Table~\ref{tab:crossover}). As a result, the mean regret exceeds the tolerance $\delta = 1$ from $n = 8$
+on, the selection error stays at 0.25 up to $n = 128$, and the rank correlation with the target falls from 0.73 at
+$n = 8$ to $-0.07$ at $n = 512$. From $n = 256$ on, the error spreads to the other institutions, where Fine-tune or
+Local head overtakes Global. Fig.~\ref{fig:scatter} suggests one explanation. Local NCM and Local head score
+8 to 9 points lower on the benchmark than at the target on average, mostly because of New York (27 points), while
+Global scores 11 points higher. A synthetic client mixes images of all source institutions, so a few local labels describe a mixed
+population. At $n = 512$, regret is largest in New York and Queensland
+(Table~\ref{tab:crossover}), the two smallest institutions where local labels pay off earliest. Table~\ref{tab:ny-recall} shows where the global head fails in New York, whose test set holds only three classes: it
+recalls 13.6\% of melanoma and 46.0\% of nevi. Target labels recover both classes but lower the recall of benign
+keratosis, and Local head reaches the highest balanced accuracy at $n = 512$ because it keeps melanoma and benign
+keratosis above 50\% while recalling 83.0\% of nevi.
+
+Against the fixed rule, the benchmark has lower regret up to $n = 32$, but from $n = 64$ on, always fine-tuning gives
+lower regret (Table~\ref{tab:main}).
+
+\begin{table}[t]
+\centering
+\caption{Per-class recall (\%) at New York (mean over training runs and label draws). $N$: test images.
+Glob.: Global; FT: Fine-tune; +kNN: Global + kNN; NCM: Local NCM; Head: Local head.}
+\label{tab:ny-recall}
+\setlength{\tabcolsep}{2pt}
+\footnotesize
+\begin{tabular}{l c ccccc ccccc}
+\toprule
+ & & \multicolumn{5}{c}{$n=64$} & \multicolumn{5}{c}{$n=512$}\\
+\cmidrule(lr){3-7}\cmidrule(lr){8-12}
+Class & $N$ & Glob. & FT & +kNN & NCM & Head & Glob. & FT & +kNN & NCM & Head\\
+\midrule
+MEL & 49 & 13.6 & 37.2 & 32.3 & \textbf{51.8} & 42.9 & 13.6 & 41.7 & 38.0 & \textbf{60.5} & 51.4\\
+NV & 66 & 46.0 & \textbf{79.8} & 70.6 & 56.3 & 76.5 & 46.0 & 82.0 & \textbf{85.6} & 53.4 & 83.0\\
+BKL & 49 & \textbf{66.7} & 42.9 & 41.9 & 40.9 & 34.0 & \textbf{66.7} & 35.5 & 38.2 & 56.3 & 53.3\\
+\midrule
+BA & & 42.1 & \textbf{53.3} & 48.3 & 49.7 & 51.1 & 42.1 & 53.1 & 53.9 & 56.7 & \textbf{62.6}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/scatter_sb_r.pdf}
+\caption{Real score against benchmark score (Dirichlet, $\alpha = 1.0$, mean over training runs). Color marks the strategy,
+shape the target institution, and size the budget $n$. Local NCM and Local head lie on or above the diagonal, far
+above it for New York; Global lies below it in three folds.}
+\label{fig:scatter}
+\end{figure}
+
+\textit{Crossover budget:} The benchmark also misjudges how many labels a local model needs. With $\alpha \geq 0.5$, no
+local strategy beats Global within 512 labels in any fold of the benchmark, whereas at the target institution this
+happens at $n = 16$ in New York and at $n = 256$ in Queensland (Table~\ref{tab:crossover}). The benchmark therefore
+overestimates the label budget in two of the four folds. It agrees with the target in Barcelona and Vienna only because
+neither shows a crossover within 512 labels. 
+
+\begin{table}[!htb]
+\caption{Crossover budget per target institution: the smallest $n$ at which a local strategy beats Global on the
+Dirichlet benchmark (rows $\alpha$) and at the target ($n^\star_R$), computed on run-averaged scores. Last rows: regret
+of the Dirichlet benchmark ($\alpha = 1.0$) with 95\% bootstrap intervals.}
+\label{tab:crossover}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccc}
+\toprule
+ & Barcelona & Vienna & Queensland & New York \\
+\midrule
+$\alpha=0.1$ & $>512$ & 256 & $>512$ & $>512$ \\
+$\alpha=0.5$ & $>512$ & $>512$ & $>512$ & $>512$ \\
+$\alpha=1.0$ & $>512$ & $>512$ & $>512$ & $>512$ \\
+$\alpha=100$ & $>512$ & $>512$ & $>512$ & $>512$ \\
+\midrule
+Target ($n^\star_R$) & $>512$ & $>512$ & 256 & 16 \\
+\midrule
+$\rho$ at $n = 64$ & 0.20 & 0.07 & 0.00 & 11.23 \\
+ & {\scriptsize [0.01, 0.58]} & {\scriptsize [0.00, 0.31]} & {\scriptsize [0.00, 0.41]} & {\scriptsize [10.4, 12.2]} \\
+$\rho$ at $n = 512$ & 0.90 & 2.07 & 8.33 & 20.52 \\
+ & {\scriptsize [0.49, 1.55]} & {\scriptsize [1.61, 2.76]} & {\scriptsize [6.53, 9.02]} & {\scriptsize [16.6, 21.2]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sensitivity Analysis}\label{sec:ablation}
+
+Each sensitivity setting changes one choice of the benchmark or of the evaluation.
+
+\begin{table}[!htb]
+\caption{Sensitivity analysis. Left: mean regret $\rho$ of the Dirichlet benchmark for each $\alpha$. Right: selection
+error $E_\delta$ (share of the 12 results with $\rho > \delta$) of the Dirichlet benchmark with $\alpha = 1.0$. Bold:
+lowest regret per row.}
+\label{tab:ablation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{r cccc ccc}
+\toprule
+ & \multicolumn{4}{c}{$\rho$ for $\alpha =$} & \multicolumn{3}{c}{$E_\delta$ for $\delta =$} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+$n$ & 0.1 & 0.5 & 1.0 & 100 & 0.5 & 1 & 2 \\
+\midrule
+8 & 3.60 & \textbf{1.54} & \textbf{1.54} & \textbf{1.54} & 0.25 & 0.25 & 0.25 \\
+16 & 5.70 & \textbf{1.90} & \textbf{1.90} & \textbf{1.90} & 0.25 & 0.25 & 0.25 \\
+32 & 4.98 & \textbf{2.39} & \textbf{2.39} & \textbf{2.39} & 0.25 & 0.25 & 0.25 \\
+64 & 3.53 & \textbf{2.88} & \textbf{2.88} & \textbf{2.88} & 0.25 & 0.25 & 0.25 \\
+128 & \textbf{2.48} & 2.90 & 3.81 & 3.81 & 0.25 & 0.25 & 0.25 \\
+256 & \textbf{4.00} & 4.80 & 5.65 & 5.65 & 0.75 & 0.58 & 0.42 \\
+512 & \textbf{5.68} & 7.36 & 7.95 & 7.96 & 1.00 & 0.75 & 0.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Label skew:} The Dirichlet benchmark with $\alpha = 100$ gives the same regret as $\alpha = 1.0$ at every
+budget (within 0.01 points), and $\alpha = 0.5$ gives the same regret up to $n = 64$ and at most 0.91 points less above
+it (Table~\ref{tab:ablation}): for $\alpha \ge 0.5$ the benchmark keeps choosing Global because $g_b$ is strong
+on pooled data. Only $\alpha = 0.1$ differs. Its clients are so unbalanced that fine-tuning looks best in half of the
+results even with 8 labels, and from $n = 128$ on its regret is the lowest but still 2.5 to 5.7 points.
+
+\textit{Number and origin of the benchmark clients:} Table~\ref{tab:benchmarks} replaces the Dirichlet benchmark
+with $K = 10$ by three variants and by a nested benchmark that holds out each real source institution in turn and
+trains the head on the others. With $K = 5$, $K = 12$, or $K$ set to one more than the number of real source clients, so
+that $g_b$ and $g_s$ are trained on the same number of clients, the benchmark still chooses Global up to $n = 128$ and
+never predicts a crossover. The difference in client count between $g_b$ and $g_s$ therefore does not explain the
+preference for Global. The nested benchmark does not favor Global, but with only two or three source institutions per
+fold its choices are noisy: its regret is higher than that of the Dirichlet benchmark at every budget, and it matches
+none of the four target crossovers.
+
+\begin{table}[!htb]
+\caption{Mean regret $\rho$ (BA points) of alternative benchmarks on Fed-ISIC2019 and the number of folds in which
+the benchmark crossover $n^\star_b$ equals the target crossover $n^\star_R$.}
+\label{tab:benchmarks}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l cccc c}
+\toprule
+Benchmark & $n=8$ & $n=64$ & $n=128$ & $n=512$ & Match \\
+\midrule
+Dirichlet, $K = 10$ & \textbf{1.54} & \textbf{2.88} & \textbf{3.81} & 7.95 & 2/4 \\
+Dirichlet, $K = 5$ & \textbf{1.54} & \textbf{2.88} & \textbf{3.81} & \textbf{6.88} & 2/4 \\
+Dirichlet, $K = 12$ & \textbf{1.54} & \textbf{2.88} & \textbf{3.81} & 7.83 & 2/4 \\
+Dirichlet, matched $K$ & \textbf{1.54} & \textbf{2.88} & \textbf{3.81} & 7.25 & 2/4 \\
+Nested (real) & 2.82 & 4.65 & 8.85 & 9.83 & 0/4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cross-Modality Replication on GDRBench and Camelyon17-WILDS}\label{sec:replication}
+
+On both replication datasets, the Dirichlet benchmark ($\alpha = 1.0$) exceeds $\delta = 1$ at every tested budget
+and misplaces the crossover budget in 6 of 7 GDRBench domains and 4 of 5 Camelyon17-WILDS hospitals
+(Table~\ref{tab:rep}).
+
+\textit{Setup:} GDRBench~\cite{che2023gdrbench} contains 23,878 fundus images in five DR grades from seven archive
+domains, and Camelyon17-WILDS~\cite{wilds} contains 455,954 patches from five hospitals, with equal numbers of tumor
+and normal patches in every hospital. Both replications follow the leave-one-institution-out design and the five
+strategies of Section~\ref{sec:method}, with the protocol differences listed in Table~\ref{tab:impl} and explained in
+Section~\ref{sec:exp-setup}. Summaries pool all fold-by-seed runs (21 on GDRBench and 15 on Camelyon17-WILDS), and the
+fixed rule is not evaluated.
+
+\begin{table}[!htb]
+\caption{Replication results ($\alpha = 1.0$). Top: mean regret $\rho$ and selection error $E$ ($\delta = 1$) over all
+fold-by-seed runs. Bottom: crossover budgets, matches over the four $\alpha$ values, and regret at $n = 500$.}
+\label{tab:rep}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{l cc cc}
+\toprule
+ & \multicolumn{2}{c}{GDRBench} & \multicolumn{2}{c}{Camelyon17-WILDS} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$n$ & $\rho$ & $E$ & $\rho$ & $E$ \\
+\midrule
+10  & 1.43 & 0.43 & 4.63 & 0.53 \\
+25  & 1.54 & 0.43 & 4.71 & 0.53 \\
+50  & 1.81 & 0.33 & 4.57 & 0.60 \\
+100 & 2.41 & 0.48 & 4.56 & 0.60 \\
+250 & 1.65 & 0.38 & 6.57 & 0.73 \\
+500 & 1.46 & 0.48 & 6.20 & 0.67 \\
+\midrule
+Target & $n^\star_b$ & $n^\star_R$ & Match & $\rho_{500}$ \\
+\midrule
+\multicolumn{5}{l}{\textit{GDRBench (fundus, 7 domains)}} \\
+APTOS      & 50     & 50     & 2/4 & 0.00 \\
+DDR        & 10     & 25     & 1/4 & 3.60 \\
+DeepDR     & 50     & 25     & 2/4 & 2.59 \\
+FGADR      & 50     & 25     & 1/4 & 0.00 \\
+IDRiD      & 100    & 25     & 0/4 & 3.34 \\
+Messidor   & 100    & 25     & 0/4 & 0.00 \\
+RLDR       & 250    & 100    & 1/4 & 0.00 \\
+\multicolumn{5}{l}{\textit{Camelyon17-WILDS (histopathology, 5 hospitals)}} \\
+Hospital 0 & $>500$ & 250    & 0/4 & 0.26 \\
+Hospital 1 & $>500$ & 250    & 0/4 & 5.48 \\
+Hospital 2 & $>500$ & 10     & 0/4 & 23.05 \\
+Hospital 3 & $>500$ & 10     & 0/4 & 0.00 \\
+Hospital 4 & $>500$ & $>500$ & 4/4 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Camelyon17-WILDS:} On Camelyon17-WILDS the benchmark fails in the same way as on Fed-ISIC2019. On synthetic
+clients the global head is strong, so the benchmark predicts that local training never overtakes it within 500 labels.
+At the real hospitals, local strategies overtake Global in four of five hospitals, in two of them with only 10 labels.
+Mean regret stays between 4.6 and 6.6 points at every budget, and, as with New York, one hospital (Hospital~2) carries
+most of it (Table~\ref{tab:rep}).
+
+\textit{GDRBench:} With 25 FedAvg rounds the global head is weak on both paths, so this replication tests a different
+regime: local strategies beat Global on the benchmark and at the target domains alike. The benchmark still exceeds the
+1-point tolerance at every budget and misplaces the crossover in 6 of 7 domains (Table~\ref{tab:rep}).
+
+% ============================================================================
+\section{Limitations and Conclusion}\label{sec:conclusion}
+
+All strategies use frozen DINOv2 ViT-S/14 features with linear heads, and only balanced
+accuracy is reported, so end-to-end fine-tuning, another encoder, or another metric could change the ranking.
+Fed-ISIC2019 offers four target institutions, and at small budgets one of them, New York, accounts for most of the
+regret. The replications use a lighter protocol (25 FedAvg rounds, a fixed learning rate, and different budget and
+$\alpha$ grids) and do not evaluate the fixed rule.
+The nested benchmark has only two or three source institutions per fold, so a benchmark built from many real
+institutions might choose better.
+
+A Dirichlet benchmark built from pooled source data did not reliably choose the post-hoc adaptation strategy for an
+unseen institution. On Fed-ISIC2019 it always chose the global head, which was correct at three of four institutions
+with few labels but wrong at New York at every budget and at most institutions from 256 labels on. Changing $\alpha$ or
+the number of synthetic clients did not change this, and the benchmark misplaced most crossover budgets on all three
+datasets. On Fed-ISIC2019, a target institution with at least 64 labels was better served by
+fine-tuning the global head than by following a Dirichlet benchmark.
+
+
+\section*{Author Contributions}
+All authors designed the study. D.~R.~Ekaputra and F.~I.~Hidayatullah ran the experiments; R.~A.~Putri~P. and
+K.~M.~Putri~P. led the literature review and drafting. All authors approved the final text.
+
+\section*{Code Availability}
+Code, results, and figures are available at \url{https://github.com/0xRafie/dirichlet-vs-real-fl}.
+
+\section*{Use of AI Tools}
+Claude and ChatGPT were used for literature search, citation checks, and language editing; the authors reviewed
+all content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
