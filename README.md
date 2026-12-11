@@ -57,6 +57,8 @@ dermoscopy images, 8 classes, 6 clients that come from 4 institutions (Vienna co
 Hugging Face copy [`flwrlabs/fed-isic2019`](https://huggingface.co/datasets/flwrlabs/fed-isic2019), which keeps
 FLamby's clients and official train/test split. License: CC BY-NC 4.0 (ISIC 2019 challenge and HAM10000).
 
+Replication datasets (paper Sec. IV-D, run by Fadhel on Kaggle): Camelyon17-WILDS, loaded from the WILDS release (https://huggingface.co/datasets/pangwei/wilds-camelyon17), public domain under CC0 1.0 (https://wilds.stanford.edu/datasets/#camelyon17). GDRBench (Che et al., MICCAI 2023) collects eight public fundus datasets, of which the paper uses seven (APTOS, DDR, DeepDR, FGADR, IDRiD, Messidor, RLDR); each keeps its own terms of use and is obtained through the guide at https://github.com/chehx/DGDR/blob/main/GDRBench/README.md.
+
 Features are extracted once and reused by every run:
 
 ```bash
@@ -169,4 +171,4 @@ features come from [DINOv2](https://github.com/facebookresearch/dinov2). The not
 
 ## License
 
-Code: MIT (see `LICENSE`). The dataset keeps its own license (CC BY-NC 4.0).
+Code: MIT (see `LICENSE`). The datasets keep their own licenses and are not redistributed here: Fed-ISIC2019 CC BY-NC 4.0 (https://challenge.isic-archive.com/data/), Camelyon17-WILDS CC0 1.0 (https://wilds.stanford.edu/datasets/#camelyon17), GDRBench per-dataset terms (https://github.com/chehx/DGDR/blob/main/GDRBench/README.md). Extracted features are not included.
