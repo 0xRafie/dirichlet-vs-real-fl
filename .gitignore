@@ -1,0 +1,13 @@
+# data and features (download or extract, see README)
+cache
+*.npz
+# local runs
+results_smoke/
+logs/
+notebooks/outputs/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store

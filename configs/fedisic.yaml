@@ -1,0 +1,23 @@
+# Fed-ISIC2019 primary study (paper Sec. III-IV, Table II). Final run v2c.
+dataset: fed-isic2019
+features: cache/features.npz          # written by src/extract_features.py
+results: results/fedisic              # one sub-folder per target institution (fold)
+
+# FLamby client (center) id -> institution. Vienna has three clients (centers 1, 2 and 5).
+center_to_institution: {0: Barcelona, 1: Vienna, 2: Vienna, 3: Queensland, 4: New_York, 5: Vienna}
+institutions: [Barcelona, Vienna, Queensland, New_York]   # each one is the unseen target once
+
+seeds: [42, 123, 456]                 # training runs
+draws: 10                             # label draws per (seed, unit, n)
+budgets: [0, 8, 16, 32, 64, 128, 256, 512]   # labelled target images n; n > pool size is skipped
+
+dirichlet:
+  clients: 10                         # K synthetic clients built from the source institutions
+  alphas: [0.1, 0.5, 1.0, 100.0]      # write as floats: the value is part of the random seed
+  heldout_clients: 10                 # every synthetic client is held out once
+  min_client_size: 650                # 80% train pool >= 512 (largest budget) with a rounding margin
+
+fedavg:
+  rounds: 100
+  local_epochs: 2
+  lr_grid: [0.05, 0.5, 2.0]           # picked per fold on source data only (results/<fold>/lr.txt)

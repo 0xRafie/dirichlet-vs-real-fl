@@ -1,0 +1,41 @@
+\documentclass[border=0pt]{standalone}
+\usepackage{amsmath,amssymb}\usepackage{mathptmx}\usepackage{xcolor}\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,shapes.geometric,backgrounds}
+\begin{document}
+\begin{tikzpicture}[show background rectangle, inner frame sep=8pt, background rectangle/.style={fill=white}, 
+  font=\footnotesize,
+  box/.style={draw, thin, rounded corners=1pt, align=center, inner sep=3pt, fill=white},
+  grp/.style={draw, thin, dashed, inner sep=6pt},
+  arr/.style={-{Stealth[length=4pt]}, thin},
+  lab/.style={font=\footnotesize\bfseries, anchor=south west, inner sep=1pt},
+  bench/.style={box, fill=blue!7},
+  realb/.style={box, fill=orange!12},
+  ctrlb/.style={box, fill=black!8},
+  data/.style={draw, thin, cylinder, shape border rotate=90, aspect=0.18, align=center, inner sep=3pt}
+]
+% benchmark path
+\node[data, fill=blue!7, text width=2.5cm] (src) at (1.5,0) {Source $\mathcal{I}_s$\\ (real clients)};
+\node[bench, text width=3.3cm] (dir) at (5.3,0) {Dirichlet split:\\ $K=10$, $\mathrm{Dir}(\alpha)$};
+\node[bench, text width=3.2cm] (hold) at (9.2,0) {Hold out $f \in F_b$;\\ FedAvg $\rightarrow g_b$;\\ adapt on $n$ labels};
+\node[bench] (sb) at (9.2,-1.75) {$S_b(m,n) \rightarrow \hat m_b(n),\ n^\star_b$};
+\draw[arr] (src.east) -- (dir.west); \draw[arr] (dir.east) -- (hold.west);
+\draw[arr] (hold) -- (sb);
+% real path
+\node[realb, text width=2.9cm] (real) at (13.7,1.0) {Real clients, FedAvg $\rightarrow g_s$};
+\node[realb, text width=3.1cm] (tgt) at (13.7,-0.25) {Target $t$:\\ $L_t$ ($n$ labels), $T_t$ (test)};
+\node[realb] (r) at (13.7,-1.75) {$R(m,n) \rightarrow m^\star(n),\ n^\star_R$};
+\node[realb, text width=1.9cm] (fix) at (16.9,-1.75) {Fixed rule:\\ always Fine-tune};
+\draw[arr] (real) -- (tgt);
+\draw[arr] (tgt) -- (r);
+% frames
+\node[grp, fit=(src)(dir)(hold)(sb)] (gb) {};
+\node[lab] at (gb.north west) {Benchmark path (source only)};
+\node[grp, fit=(real)(tgt)(r)(fix)] (gr) {};
+\node[lab] at (gr.north west) {Real path};
+% comparison
+\node[box, text width=8.2cm] (cmp) at (11.5,-3.6) {Compare per $n$: regret $\rho_b(n)$, error $E_b(n)$, $\tau(n)$, and $n^\star_b$ vs.\ $n^\star_R$};
+\draw[arr] (sb.south) -- (sb.south |- cmp.north);
+\draw[arr] (r.south) -- (r.south |- cmp.north);
+\draw[arr] (fix.south) |- (cmp.east);
+\end{tikzpicture}
+\end{document}

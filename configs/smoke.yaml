@@ -1,0 +1,23 @@
+# Quick check (a few minutes on a laptop CPU): one alpha, three held-out synthetic clients.
+# Example: python src/run_experiment.py --config configs/smoke.yaml --fold New_York --seeds 42 --draws 2
+dataset: fed-isic2019
+features: cache/features.npz
+results: results_smoke/fedisic
+
+center_to_institution: {0: Barcelona, 1: Vienna, 2: Vienna, 3: Queensland, 4: New_York, 5: Vienna}
+institutions: [Barcelona, Vienna, Queensland, New_York]
+
+seeds: [42]
+draws: 2
+budgets: [0, 8, 16, 32, 64, 128, 256, 512]
+
+dirichlet:
+  clients: 10
+  alphas: [1.0]
+  heldout_clients: 3
+  min_client_size: 650
+
+fedavg:
+  rounds: 100
+  local_epochs: 2
+  lr_grid: [0.05, 0.5, 2.0]
