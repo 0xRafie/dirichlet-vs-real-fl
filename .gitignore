@@ -5,6 +5,7 @@ cache
 results_smoke/
 logs/
 notebooks/outputs/
+scripts/kaggle/kernel/
 # Python
 __pycache__/
 *.pyc

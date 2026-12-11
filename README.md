@@ -34,6 +34,7 @@ src/
   analyze.py            scores, regret, selection error, top-1, Kendall tau, crossover -> summary.md
   make_tables.py        paper Tables III-V and Fig. 3
 scripts/reproduce.sh    the whole pipeline, four folds in parallel
+scripts/kaggle/         make_kernel.py: the same pipeline as one Kaggle script kernel (how the paper run was made)
 notebooks/              the same experiment as one readable notebook (runs on Kaggle as is)
 results/fedisic/        CSVs of the paper run, summary.md, decisions.csv, paper/ (tables.tex, Fig. 3)
 assets/                 README figure (design.tex is its TikZ source)
@@ -78,6 +79,14 @@ To re-run the experiment itself, one target institution per process:
 python src/run_experiment.py --config configs/fedisic.yaml --fold New_York   # also Barcelona, Vienna, Queensland
 # or everything at once (features, 4 folds in parallel, analysis, tables):
 bash scripts/reproduce.sh
+```
+
+On Kaggle (the paper run: CPU session, features attached from the output of a kernel that ran
+`src/extract_features.py` on a T4 GPU):
+
+```bash
+python scripts/kaggle/make_kernel.py <kaggle_username> --features-kernel <user>/<kernel-with-features.npz>
+kaggle kernels push -p scripts/kaggle/kernel
 ```
 
 Finished `(seed, benchmark)` files are skipped, so an interrupted run resumes. To start from scratch, set `results:`
