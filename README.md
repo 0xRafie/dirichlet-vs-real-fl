@@ -71,6 +71,7 @@ The CSVs of the paper run are in `results/fedisic/`, so the tables and the figur
 |---|---|---|
 | Decisions, regret, crossover (Sec. IV-B, IV-C) | `python src/analyze.py results/fedisic` | `results/fedisic/summary.md`, `decisions.csv` |
 | Table III (main results), Table IV (crossover), Table V (sensitivity to α and δ), Fig. 3 (scatter) | `python src/make_tables.py results/fedisic results/fedisic/paper` | `results/fedisic/paper/tables.tex`, `scatter_sb_r.pdf` |
+| FedAvg head check: not underfit, close to a centralized probe (Sec. IV-A) | `python scripts/diagnose_fedavg.py` | `results/fedisic/diagnosis/fedavg_diagnosis.md` |
 | Fig. 1 (design) | `cd assets && pdflatex design.tex` | `assets/design.pdf` |
 
 To re-run the experiment itself, one target institution per process:
