@@ -1,0 +1,253 @@
+Institution,Alpha,Scheme,Budget,Sim_Top1 (m̂_b),Real_Top1 (m*),Top1_Sama?,Regret_ρ_b,Andal (ρ≤1)?,Kendall_τ,Urutan_1_sd_5_Simulasi,Urutan_1_sd_5_RS_Nyata
+APTOS,0.1,Absolute,n=10,Global+kNN,Global,BEDA (✗),2.29,TIDAK (✗),0.6,Global+kNN > Fine-tune > Global > Local NCM > Local Head,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+APTOS,0.1,Absolute,n=25,Global+kNN,Fine-tune,BEDA (✗),1.89,TIDAK (✗),0.4,Global+kNN > Fine-tune > Global > Local NCM > Local Head,Fine-tune > Global > Local NCM > Global+kNN > Local Head
+APTOS,0.1,Absolute,n=50,Fine-tune,Local NCM,BEDA (✗),0.99,YA (✓),0.4,Fine-tune > Global+kNN > Local NCM > Local Head > Global,Local NCM > Fine-tune > Local Head > Global+kNN > Global
+APTOS,0.1,Absolute,n=100,Fine-tune,Local NCM,BEDA (✗),5.04,TIDAK (✗),0.2,Fine-tune > Global+kNN > Local NCM > Local Head > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+APTOS,0.1,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Global+kNN > Local Head > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,0.1,Absolute,n=500,Local Head,Local NCM,BEDA (✗),0.8,YA (✓),0.8,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,0.5,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+APTOS,0.5,Absolute,n=25,Global,Fine-tune,BEDA (✗),1.44,TIDAK (✗),0.6,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Fine-tune > Global > Local NCM > Global+kNN > Local Head
+APTOS,0.5,Absolute,n=50,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.2,Local NCM > Global > Fine-tune > Global+kNN > Local Head,Local NCM > Fine-tune > Local Head > Global+kNN > Global
+APTOS,0.5,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.2,Local NCM > Global > Local Head > Global+kNN > Fine-tune,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+APTOS,0.5,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,0.5,Absolute,n=500,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,1.0,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+APTOS,1.0,Absolute,n=25,Global,Fine-tune,BEDA (✗),1.44,TIDAK (✗),0.6,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Fine-tune > Global > Local NCM > Global+kNN > Local Head
+APTOS,1.0,Absolute,n=50,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Fine-tune > Global+kNN > Global > Local Head,Local NCM > Fine-tune > Local Head > Global+kNN > Global
+APTOS,1.0,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+APTOS,1.0,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,1.0,Absolute,n=500,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,10.0,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+APTOS,10.0,Absolute,n=25,Global,Fine-tune,BEDA (✗),1.44,TIDAK (✗),0.6,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Fine-tune > Global > Local NCM > Global+kNN > Local Head
+APTOS,10.0,Absolute,n=50,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Global > Fine-tune > Local Head > Global+kNN,Local NCM > Fine-tune > Local Head > Global+kNN > Global
+APTOS,10.0,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+APTOS,10.0,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,10.0,Absolute,n=500,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,0.1,Proportion,10%,Global+kNN,Local NCM,BEDA (✗),8.38,TIDAK (✗),0.4,Global+kNN > Local NCM > Fine-tune > Local Head > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,0.1,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Global+kNN > Local Head > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,0.1,Proportion,50%,Local NCM,Local Head,BEDA (✗),0.2,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+APTOS,0.5,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Global > Local Head > Global+kNN > Fine-tune,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,0.5,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,0.5,Proportion,50%,Local NCM,Local Head,BEDA (✗),0.2,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+APTOS,1.0,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,1.0,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,1.0,Proportion,50%,Local NCM,Local Head,BEDA (✗),0.2,YA (✓),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+APTOS,10.0,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,10.0,Proportion,20%,Local Head,Local NCM,BEDA (✗),1.58,TIDAK (✗),0.6,Local Head > Local NCM > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+APTOS,10.0,Proportion,50%,Local Head,Local Head,COCOK (✓),0.0,YA (✓),0.8,Local Head > Local NCM > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DDR,0.1,Absolute,n=10,Fine-tune,Global,BEDA (✗),4.02,TIDAK (✗),0.0,Fine-tune > Global+kNN > Local NCM > Local Head > Global,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+DDR,0.1,Absolute,n=25,Local NCM,Fine-tune,BEDA (✗),1.0,YA (✓),0.2,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Fine-tune > Local NCM > Global > Local Head > Global+kNN
+DDR,0.1,Absolute,n=50,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Fine-tune > Local Head > Global > Global+kNN
+DDR,0.1,Absolute,n=100,Local Head,Local NCM,BEDA (✗),3.23,TIDAK (✗),0.6,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,0.1,Absolute,n=250,Local Head,Local NCM,BEDA (✗),2.75,TIDAK (✗),0.6,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,0.1,Absolute,n=500,Local Head,Local NCM,BEDA (✗),4.02,TIDAK (✗),0.6,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,0.5,Absolute,n=10,Fine-tune,Global,BEDA (✗),4.02,TIDAK (✗),-0.2,Fine-tune > Local NCM > Global+kNN > Local Head > Global,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+DDR,0.5,Absolute,n=25,Local NCM,Fine-tune,BEDA (✗),1.0,YA (✓),0.2,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Fine-tune > Local NCM > Global > Local Head > Global+kNN
+DDR,0.5,Absolute,n=50,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Fine-tune > Local Head > Global > Global+kNN
+DDR,0.5,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,0.5,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,0.5,Absolute,n=500,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,1.0,Absolute,n=10,Global+kNN,Global,BEDA (✗),3.23,TIDAK (✗),0.6,Global+kNN > Fine-tune > Global > Local NCM > Local Head,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+DDR,1.0,Absolute,n=25,Local NCM,Fine-tune,BEDA (✗),1.0,YA (✓),0.2,Local NCM > Fine-tune > Global+kNN > Local Head > Global,Fine-tune > Local NCM > Global > Local Head > Global+kNN
+DDR,1.0,Absolute,n=50,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Fine-tune > Local Head > Global > Global+kNN
+DDR,1.0,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,1.0,Absolute,n=250,Local Head,Local NCM,BEDA (✗),2.75,TIDAK (✗),0.6,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,1.0,Absolute,n=500,Local Head,Local NCM,BEDA (✗),4.02,TIDAK (✗),0.6,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,10.0,Absolute,n=10,Fine-tune,Global,BEDA (✗),4.02,TIDAK (✗),0.4,Fine-tune > Global+kNN > Global > Local NCM > Local Head,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+DDR,10.0,Absolute,n=25,Local NCM,Fine-tune,BEDA (✗),1.0,YA (✓),0.2,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Fine-tune > Local NCM > Global > Local Head > Global+kNN
+DDR,10.0,Absolute,n=50,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Fine-tune > Local Head > Global > Global+kNN
+DDR,10.0,Absolute,n=100,Local Head,Local NCM,BEDA (✗),3.23,TIDAK (✗),0.6,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,10.0,Absolute,n=250,Local Head,Local NCM,BEDA (✗),2.75,TIDAK (✗),0.6,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,10.0,Absolute,n=500,Local Head,Local NCM,BEDA (✗),4.02,TIDAK (✗),0.6,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,0.1,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,0.1,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+DDR,0.1,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+DDR,0.5,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,0.5,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+DDR,0.5,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+DDR,1.0,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,1.0,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+DDR,1.0,Proportion,50%,Local Head,Local NCM,BEDA (✗),6.37,TIDAK (✗),0.8,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+DDR,10.0,Proportion,10%,Local Head,Local NCM,BEDA (✗),4.16,TIDAK (✗),0.6,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DDR,10.0,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+DDR,10.0,Proportion,50%,Local Head,Local NCM,BEDA (✗),6.37,TIDAK (✗),0.8,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+DEEPDR,0.1,Absolute,n=10,Global+kNN,Global,BEDA (✗),3.19,TIDAK (✗),0.2,Global+kNN > Fine-tune > Global > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+DEEPDR,0.1,Absolute,n=25,Global+kNN,Fine-tune,BEDA (✗),2.78,TIDAK (✗),-0.2,Global+kNN > Fine-tune > Local NCM > Global > Local Head,Fine-tune > Local Head > Local NCM > Global > Global+kNN
+DEEPDR,0.1,Absolute,n=50,Global+kNN,Local NCM,BEDA (✗),3.48,TIDAK (✗),0.0,Global+kNN > Fine-tune > Local NCM > Local Head > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DEEPDR,0.1,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Global+kNN > Fine-tune > Local Head > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DEEPDR,0.1,Absolute,n=250,Local NCM,Local Head,BEDA (✗),1.2,TIDAK (✗),0.6,Local NCM > Global+kNN > Local Head > Fine-tune > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,0.1,Absolute,n=500,Local NCM,Local Head,BEDA (✗),2.43,TIDAK (✗),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,0.5,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+DEEPDR,0.5,Absolute,n=25,Fine-tune,Fine-tune,COCOK (✓),0.0,YA (✓),0.6,Fine-tune > Local NCM > Global > Local Head > Global+kNN,Fine-tune > Local Head > Local NCM > Global > Global+kNN
+DEEPDR,0.5,Absolute,n=50,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Fine-tune > Local Head > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DEEPDR,0.5,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DEEPDR,0.5,Absolute,n=250,Local NCM,Local Head,BEDA (✗),1.2,TIDAK (✗),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,0.5,Absolute,n=500,Local NCM,Local Head,BEDA (✗),2.43,TIDAK (✗),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,1.0,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+DEEPDR,1.0,Absolute,n=25,Fine-tune,Fine-tune,COCOK (✓),0.0,YA (✓),0.2,Fine-tune > Global > Local NCM > Global+kNN > Local Head,Fine-tune > Local Head > Local NCM > Global > Global+kNN
+DEEPDR,1.0,Absolute,n=50,Fine-tune,Local NCM,BEDA (✗),0.57,YA (✓),0.2,Fine-tune > Local NCM > Global > Local Head > Global+kNN,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DEEPDR,1.0,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DEEPDR,1.0,Absolute,n=250,Local NCM,Local Head,BEDA (✗),1.2,TIDAK (✗),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,1.0,Absolute,n=500,Local NCM,Local Head,BEDA (✗),2.43,TIDAK (✗),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,10.0,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+DEEPDR,10.0,Absolute,n=25,Global,Fine-tune,BEDA (✗),2.66,TIDAK (✗),0.0,Global > Fine-tune > Local NCM > Global+kNN > Local Head,Fine-tune > Local Head > Local NCM > Global > Global+kNN
+DEEPDR,10.0,Absolute,n=50,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.2,Local NCM > Global > Fine-tune > Local Head > Global+kNN,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DEEPDR,10.0,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+DEEPDR,10.0,Absolute,n=250,Local NCM,Local Head,BEDA (✗),1.2,TIDAK (✗),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,10.0,Absolute,n=500,Local NCM,Local Head,BEDA (✗),2.43,TIDAK (✗),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,0.1,Proportion,10%,Global+kNN,Local Head,BEDA (✗),7.92,TIDAK (✗),0.0,Global+kNN > Fine-tune > Local NCM > Local Head > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,0.1,Proportion,20%,Local NCM,Local Head,BEDA (✗),1.75,TIDAK (✗),0.6,Local NCM > Global+kNN > Local Head > Fine-tune > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,0.1,Proportion,50%,Local NCM,Local Head,BEDA (✗),4.18,TIDAK (✗),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,0.5,Proportion,10%,Local NCM,Local Head,BEDA (✗),1.31,TIDAK (✗),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,0.5,Proportion,20%,Local NCM,Local Head,BEDA (✗),1.75,TIDAK (✗),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,0.5,Proportion,50%,Local NCM,Local Head,BEDA (✗),4.18,TIDAK (✗),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,1.0,Proportion,10%,Local NCM,Local Head,BEDA (✗),1.31,TIDAK (✗),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,1.0,Proportion,20%,Local NCM,Local Head,BEDA (✗),1.75,TIDAK (✗),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,1.0,Proportion,50%,Local NCM,Local Head,BEDA (✗),4.18,TIDAK (✗),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,10.0,Proportion,10%,Local NCM,Local Head,BEDA (✗),1.31,TIDAK (✗),0.4,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,10.0,Proportion,20%,Local NCM,Local Head,BEDA (✗),1.75,TIDAK (✗),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+DEEPDR,10.0,Proportion,50%,Local NCM,Local Head,BEDA (✗),4.18,TIDAK (✗),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Global+kNN > Fine-tune > Global
+FGADR,0.1,Absolute,n=10,Global+kNN,Global,BEDA (✗),3.08,TIDAK (✗),0.4,Global+kNN > Fine-tune > Global > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+FGADR,0.1,Absolute,n=25,Fine-tune,Fine-tune,COCOK (✓),0.0,YA (✓),0.4,Fine-tune > Global+kNN > Local NCM > Local Head > Global,Fine-tune > Local NCM > Local Head > Global > Global+kNN
+FGADR,0.1,Absolute,n=50,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.2,Local NCM > Global+kNN > Fine-tune > Local Head > Global,Local NCM > Local Head > Fine-tune > Global > Global+kNN
+FGADR,0.1,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Fine-tune > Local Head > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+FGADR,0.1,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,0.1,Absolute,n=500,Local Head,Local NCM,BEDA (✗),1.46,TIDAK (✗),0.8,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,0.5,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+FGADR,0.5,Absolute,n=25,Global,Fine-tune,BEDA (✗),3.56,TIDAK (✗),0.0,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Fine-tune > Local NCM > Local Head > Global > Global+kNN
+FGADR,0.5,Absolute,n=50,Global,Local NCM,BEDA (✗),7.14,TIDAK (✗),-0.2,Global > Fine-tune > Local NCM > Global+kNN > Local Head,Local NCM > Local Head > Fine-tune > Global > Global+kNN
+FGADR,0.5,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Local Head > Global > Global+kNN > Fine-tune,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+FGADR,0.5,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Local Head > Global > Global+kNN > Fine-tune,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,0.5,Absolute,n=500,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Global > Fine-tune,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,1.0,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+FGADR,1.0,Absolute,n=25,Global,Fine-tune,BEDA (✗),3.56,TIDAK (✗),0.0,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Fine-tune > Local NCM > Local Head > Global > Global+kNN
+FGADR,1.0,Absolute,n=50,Fine-tune,Local NCM,BEDA (✗),2.13,TIDAK (✗),0.4,Fine-tune > Local NCM > Global > Local Head > Global+kNN,Local NCM > Local Head > Fine-tune > Global > Global+kNN
+FGADR,1.0,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Fine-tune > Local Head > Global > Global+kNN,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+FGADR,1.0,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,1.0,Absolute,n=500,Local Head,Local NCM,BEDA (✗),1.46,TIDAK (✗),0.6,Local Head > Local NCM > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,10.0,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+FGADR,10.0,Absolute,n=25,Global,Fine-tune,BEDA (✗),3.56,TIDAK (✗),0.2,Global > Fine-tune > Local NCM > Global+kNN > Local Head,Fine-tune > Local NCM > Local Head > Global > Global+kNN
+FGADR,10.0,Absolute,n=50,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Fine-tune > Global > Local Head > Global+kNN,Local NCM > Local Head > Fine-tune > Global > Global+kNN
+FGADR,10.0,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+FGADR,10.0,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,10.0,Absolute,n=500,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,0.1,Proportion,10%,Global+kNN,Local NCM,BEDA (✗),8.54,TIDAK (✗),0.0,Global+kNN > Fine-tune > Local NCM > Local Head > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+FGADR,0.1,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Global+kNN > Local Head > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,0.1,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,0.5,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Local Head > Global > Fine-tune > Global+kNN,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+FGADR,0.5,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Local Head > Global > Fine-tune > Global+kNN,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,0.5,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,1.0,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.2,Local NCM > Fine-tune > Global > Global+kNN > Local Head,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+FGADR,1.0,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,1.0,Proportion,50%,Local Head,Local NCM,BEDA (✗),1.12,TIDAK (✗),0.6,Local Head > Local NCM > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,10.0,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+FGADR,10.0,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+FGADR,10.0,Proportion,50%,Local Head,Local NCM,BEDA (✗),1.12,TIDAK (✗),0.8,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+IDRID,0.1,Absolute,n=10,Fine-tune,Global+kNN,BEDA (✗),0.48,YA (✓),0.4,Fine-tune > Global+kNN > Local NCM > Local Head > Global,Global+kNN > Fine-tune > Global > Local NCM > Local Head
+IDRID,0.1,Absolute,n=25,Fine-tune,Fine-tune,COCOK (✓),0.0,YA (✓),1.0,Fine-tune > Global+kNN > Local NCM > Local Head > Global,Fine-tune > Global+kNN > Local NCM > Local Head > Global
+IDRID,0.1,Absolute,n=50,Local NCM,Fine-tune,BEDA (✗),1.15,TIDAK (✗),0.2,Local NCM > Global+kNN > Local Head > Fine-tune > Global,Fine-tune > Local NCM > Local Head > Global+kNN > Global
+IDRID,0.1,Absolute,n=100,Local NCM,Local Head,BEDA (✗),0.59,YA (✓),0.2,Local NCM > Global+kNN > Fine-tune > Local Head > Global,Local Head > Local NCM > Fine-tune > Global+kNN > Global
+IDRID,0.1,Absolute,n=250,Local NCM,Local Head,BEDA (✗),1.07,TIDAK (✗),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Fine-tune > Global+kNN > Global
+IDRID,0.1,Absolute,n=500,Local NCM,Local Head,BEDA (✗),3.34,TIDAK (✗),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Fine-tune > Global+kNN > Global
+IDRID,0.5,Absolute,n=10,Global,Global+kNN,BEDA (✗),1.94,TIDAK (✗),0.6,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global+kNN > Fine-tune > Global > Local NCM > Local Head
+IDRID,0.5,Absolute,n=25,Global,Fine-tune,BEDA (✗),5.05,TIDAK (✗),0.0,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Fine-tune > Global+kNN > Local NCM > Local Head > Global
+IDRID,0.5,Absolute,n=50,Global,Fine-tune,BEDA (✗),6.2,TIDAK (✗),-0.4,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Fine-tune > Local NCM > Local Head > Global+kNN > Global
+IDRID,0.5,Absolute,n=100,Local NCM,Local Head,BEDA (✗),0.59,YA (✓),-0.4,Local NCM > Global > Global+kNN > Fine-tune > Local Head,Local Head > Local NCM > Fine-tune > Global+kNN > Global
+IDRID,0.5,Absolute,n=250,Local NCM,Local Head,BEDA (✗),1.07,TIDAK (✗),0.2,Local NCM > Global+kNN > Local Head > Global > Fine-tune,Local Head > Local NCM > Fine-tune > Global+kNN > Global
+IDRID,0.5,Absolute,n=500,Local NCM,Local Head,BEDA (✗),3.34,TIDAK (✗),0.4,Local NCM > Local Head > Global+kNN > Global > Fine-tune,Local Head > Local NCM > Fine-tune > Global+kNN > Global
+IDRID,1.0,Absolute,n=10,Fine-tune,Global+kNN,BEDA (✗),0.48,YA (✓),0.6,Fine-tune > Global > Global+kNN > Local NCM > Local Head,Global+kNN > Fine-tune > Global > Local NCM > Local Head
+IDRID,1.0,Absolute,n=25,Fine-tune,Fine-tune,COCOK (✓),0.0,YA (✓),0.6,Fine-tune > Local NCM > Global+kNN > Global > Local Head,Fine-tune > Global+kNN > Local NCM > Local Head > Global
+IDRID,1.0,Absolute,n=50,Fine-tune,Fine-tune,COCOK (✓),0.0,YA (✓),1.0,Fine-tune > Local NCM > Local Head > Global+kNN > Global,Fine-tune > Local NCM > Local Head > Global+kNN > Global
+IDRID,1.0,Absolute,n=100,Local NCM,Local Head,BEDA (✗),0.59,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Fine-tune > Global+kNN > Global
+IDRID,1.0,Absolute,n=250,Local NCM,Local Head,BEDA (✗),1.07,TIDAK (✗),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Fine-tune > Global+kNN > Global
+IDRID,1.0,Absolute,n=500,Local NCM,Local Head,BEDA (✗),3.34,TIDAK (✗),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Fine-tune > Global+kNN > Global
+IDRID,10.0,Absolute,n=10,Global,Global+kNN,BEDA (✗),1.94,TIDAK (✗),0.6,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global+kNN > Fine-tune > Global > Local NCM > Local Head
+IDRID,10.0,Absolute,n=25,Global,Fine-tune,BEDA (✗),5.05,TIDAK (✗),0.2,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Fine-tune > Global+kNN > Local NCM > Local Head > Global
+IDRID,10.0,Absolute,n=50,Fine-tune,Fine-tune,COCOK (✓),0.0,YA (✓),0.6,Fine-tune > Local NCM > Global > Local Head > Global+kNN,Fine-tune > Local NCM > Local Head > Global+kNN > Global
+IDRID,10.0,Absolute,n=100,Local NCM,Local Head,BEDA (✗),0.59,YA (✓),0.6,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local Head > Local NCM > Fine-tune > Global+kNN > Global
+IDRID,10.0,Absolute,n=250,Local NCM,Local Head,BEDA (✗),1.07,TIDAK (✗),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Fine-tune > Global+kNN > Global
+IDRID,10.0,Absolute,n=500,Local NCM,Local Head,BEDA (✗),3.34,TIDAK (✗),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local Head > Local NCM > Fine-tune > Global+kNN > Global
+IDRID,0.1,Proportion,10%,Local NCM,Fine-tune,BEDA (✗),0.06,YA (✓),0.4,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Fine-tune > Local NCM > Local Head > Global+kNN > Global
+IDRID,0.1,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+IDRID,0.1,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+IDRID,0.5,Proportion,10%,Local NCM,Fine-tune,BEDA (✗),0.06,YA (✓),-0.2,Local NCM > Global+kNN > Global > Local Head > Fine-tune,Fine-tune > Local NCM > Local Head > Global+kNN > Global
+IDRID,0.5,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+IDRID,0.5,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+IDRID,1.0,Proportion,10%,Local NCM,Fine-tune,BEDA (✗),0.06,YA (✓),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Fine-tune > Local NCM > Local Head > Global+kNN > Global
+IDRID,1.0,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+IDRID,1.0,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+IDRID,10.0,Proportion,10%,Local NCM,Fine-tune,BEDA (✗),0.06,YA (✓),0.4,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Fine-tune > Local NCM > Local Head > Global+kNN > Global
+IDRID,10.0,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+IDRID,10.0,Proportion,50%,Local Head,Local NCM,BEDA (✗),0.88,YA (✓),0.8,Local Head > Local NCM > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+MESSIDOR,0.1,Absolute,n=10,Global+kNN,Fine-tune,BEDA (✗),2.09,TIDAK (✗),0.2,Global+kNN > Fine-tune > Local NCM > Local Head > Global,Fine-tune > Global > Global+kNN > Local NCM > Local Head
+MESSIDOR,0.1,Absolute,n=25,Global+kNN,Fine-tune,BEDA (✗),4.98,TIDAK (✗),0.0,Global+kNN > Fine-tune > Local NCM > Local Head > Global,Fine-tune > Global > Global+kNN > Local Head > Local NCM
+MESSIDOR,0.1,Absolute,n=50,Global+kNN,Fine-tune,BEDA (✗),4.32,TIDAK (✗),0.0,Global+kNN > Local NCM > Fine-tune > Local Head > Global,Fine-tune > Local NCM > Local Head > Global > Global+kNN
+MESSIDOR,0.1,Absolute,n=100,Fine-tune,Local NCM,BEDA (✗),3.12,TIDAK (✗),0.2,Fine-tune > Local NCM > Global+kNN > Local Head > Global,Local NCM > Local Head > Fine-tune > Global > Global+kNN
+MESSIDOR,0.1,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Global+kNN > Local Head > Fine-tune > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+MESSIDOR,0.1,Absolute,n=500,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Global+kNN > Local Head > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+MESSIDOR,0.5,Absolute,n=10,Global,Fine-tune,BEDA (✗),0.67,YA (✓),0.8,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Fine-tune > Global > Global+kNN > Local NCM > Local Head
+MESSIDOR,0.5,Absolute,n=25,Global,Fine-tune,BEDA (✗),3.95,TIDAK (✗),0.6,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Fine-tune > Global > Global+kNN > Local Head > Local NCM
+MESSIDOR,0.5,Absolute,n=50,Local NCM,Fine-tune,BEDA (✗),0.08,YA (✓),0.6,Local NCM > Fine-tune > Global > Local Head > Global+kNN,Fine-tune > Local NCM > Local Head > Global > Global+kNN
+MESSIDOR,0.5,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Fine-tune > Global > Global+kNN
+MESSIDOR,0.5,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+MESSIDOR,0.5,Absolute,n=500,Local Head,Local NCM,BEDA (✗),7.55,TIDAK (✗),0.8,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+MESSIDOR,1.0,Absolute,n=10,Global,Fine-tune,BEDA (✗),0.67,YA (✓),0.8,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Fine-tune > Global > Global+kNN > Local NCM > Local Head
+MESSIDOR,1.0,Absolute,n=25,Fine-tune,Fine-tune,COCOK (✓),0.0,YA (✓),0.4,Fine-tune > Local NCM > Global > Global+kNN > Local Head,Fine-tune > Global > Global+kNN > Local Head > Local NCM
+MESSIDOR,1.0,Absolute,n=50,Fine-tune,Fine-tune,COCOK (✓),0.0,YA (✓),0.8,Fine-tune > Local NCM > Local Head > Global+kNN > Global,Fine-tune > Local NCM > Local Head > Global > Global+kNN
+MESSIDOR,1.0,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Fine-tune > Local Head > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global > Global+kNN
+MESSIDOR,1.0,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+MESSIDOR,1.0,Absolute,n=500,Local Head,Local NCM,BEDA (✗),7.55,TIDAK (✗),0.6,Local Head > Local NCM > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+MESSIDOR,10.0,Absolute,n=10,Global,Fine-tune,BEDA (✗),0.67,YA (✓),0.6,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Fine-tune > Global > Global+kNN > Local NCM > Local Head
+MESSIDOR,10.0,Absolute,n=25,Global,Fine-tune,BEDA (✗),3.95,TIDAK (✗),0.6,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Fine-tune > Global > Global+kNN > Local Head > Local NCM
+MESSIDOR,10.0,Absolute,n=50,Local NCM,Fine-tune,BEDA (✗),0.08,YA (✓),0.4,Local NCM > Global > Fine-tune > Local Head > Global+kNN,Fine-tune > Local NCM > Local Head > Global > Global+kNN
+MESSIDOR,10.0,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Fine-tune > Global > Global+kNN
+MESSIDOR,10.0,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+MESSIDOR,10.0,Absolute,n=500,Local Head,Local NCM,BEDA (✗),7.55,TIDAK (✗),0.6,Local Head > Local NCM > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+MESSIDOR,0.1,Proportion,10%,Global+kNN,Local NCM,BEDA (✗),9.58,TIDAK (✗),0.0,Global+kNN > Fine-tune > Local NCM > Local Head > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+MESSIDOR,0.1,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Global+kNN > Fine-tune > Local Head > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+MESSIDOR,0.1,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+MESSIDOR,0.5,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+MESSIDOR,0.5,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+MESSIDOR,0.5,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+MESSIDOR,1.0,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+MESSIDOR,1.0,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+MESSIDOR,1.0,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+MESSIDOR,10.0,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Fine-tune > Global+kNN > Global
+MESSIDOR,10.0,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+MESSIDOR,10.0,Proportion,50%,Local Head,Local NCM,BEDA (✗),7.15,TIDAK (✗),0.6,Local Head > Local NCM > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Fine-tune > Global
+RLDR,0.1,Absolute,n=10,Fine-tune,Global,BEDA (✗),6.54,TIDAK (✗),0.4,Fine-tune > Global+kNN > Global > Local NCM > Local Head,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+RLDR,0.1,Absolute,n=25,Fine-tune,Global,BEDA (✗),2.12,TIDAK (✗),0.0,Fine-tune > Local NCM > Global+kNN > Local Head > Global,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+RLDR,0.1,Absolute,n=50,Local NCM,Global,BEDA (✗),1.79,TIDAK (✗),-0.6,Local NCM > Fine-tune > Local Head > Global+kNN > Global,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+RLDR,0.1,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.0,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Global > Global+kNN > Local Head > Fine-tune
+RLDR,0.1,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Global > Fine-tune
+RLDR,0.1,Absolute,n=500,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Global > Fine-tune
+RLDR,0.5,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+RLDR,0.5,Absolute,n=25,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+RLDR,0.5,Absolute,n=50,Global,Global,COCOK (✓),0.0,YA (✓),0.6,Global > Fine-tune > Local NCM > Global+kNN > Local Head,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+RLDR,0.5,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Global > Local Head > Fine-tune > Global+kNN,Local NCM > Global > Global+kNN > Local Head > Fine-tune
+RLDR,0.5,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Local Head > Global+kNN > Global > Fine-tune
+RLDR,0.5,Absolute,n=500,Local Head,Local NCM,BEDA (✗),3.37,TIDAK (✗),0.6,Local Head > Local NCM > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Global > Fine-tune
+RLDR,1.0,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+RLDR,1.0,Absolute,n=25,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+RLDR,1.0,Absolute,n=50,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Global+kNN > Local NCM > Fine-tune > Local Head,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+RLDR,1.0,Absolute,n=100,Global,Local NCM,BEDA (✗),3.4,TIDAK (✗),0.4,Global > Local NCM > Fine-tune > Global+kNN > Local Head,Local NCM > Global > Global+kNN > Local Head > Fine-tune
+RLDR,1.0,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Global > Local Head > Global+kNN > Fine-tune,Local NCM > Local Head > Global+kNN > Global > Fine-tune
+RLDR,1.0,Absolute,n=500,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Global > Fine-tune,Local NCM > Local Head > Global+kNN > Global > Fine-tune
+RLDR,10.0,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+RLDR,10.0,Absolute,n=25,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+RLDR,10.0,Absolute,n=50,Fine-tune,Global,BEDA (✗),1.79,TIDAK (✗),0.0,Fine-tune > Local NCM > Global > Local Head > Global+kNN,Global > Global+kNN > Fine-tune > Local NCM > Local Head
+RLDR,10.0,Absolute,n=100,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.2,Local NCM > Local Head > Fine-tune > Global > Global+kNN,Local NCM > Global > Global+kNN > Local Head > Fine-tune
+RLDR,10.0,Absolute,n=250,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Global > Fine-tune
+RLDR,10.0,Absolute,n=500,Local Head,Local NCM,BEDA (✗),3.37,TIDAK (✗),0.4,Local Head > Local NCM > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Global > Fine-tune
+RLDR,0.1,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global > Global+kNN > Fine-tune
+RLDR,0.1,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global > Global+kNN > Fine-tune
+RLDR,0.1,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Global > Fine-tune
+RLDR,0.5,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Global > Fine-tune > Local Head > Global+kNN,Local NCM > Local Head > Global > Global+kNN > Fine-tune
+RLDR,0.5,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.6,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global > Global+kNN > Fine-tune
+RLDR,0.5,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Local Head > Global+kNN > Fine-tune > Global,Local NCM > Local Head > Global+kNN > Global > Fine-tune
+RLDR,1.0,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Global > Local Head > Global+kNN > Fine-tune,Local NCM > Local Head > Global > Global+kNN > Fine-tune
+RLDR,1.0,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.8,Local NCM > Global > Local Head > Global+kNN > Fine-tune,Local NCM > Local Head > Global > Global+kNN > Fine-tune
+RLDR,1.0,Proportion,50%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),1.0,Local NCM > Local Head > Global+kNN > Global > Fine-tune,Local NCM > Local Head > Global+kNN > Global > Fine-tune
+RLDR,10.0,Proportion,10%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global > Global+kNN > Fine-tune
+RLDR,10.0,Proportion,20%,Local NCM,Local NCM,COCOK (✓),0.0,YA (✓),0.4,Local NCM > Local Head > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global > Global+kNN > Fine-tune
+RLDR,10.0,Proportion,50%,Local Head,Local NCM,BEDA (✗),0.44,YA (✓),0.4,Local Head > Local NCM > Fine-tune > Global+kNN > Global,Local NCM > Local Head > Global+kNN > Global > Fine-tune
