@@ -1,0 +1,21 @@
+Institution,Dirichlet_Alpha,Sim_Crossover (n*_b),Real_Crossover (n*_R),Crossover_Match?
+Hospital_0,0.1,> 500,n=250,MELESET
+Hospital_0,0.5,> 500,n=250,MELESET
+Hospital_0,1.0,> 500,n=250,MELESET
+Hospital_0,10.0,> 500,n=250,MELESET
+Hospital_1,0.1,> 500,n=250,MELESET
+Hospital_1,0.5,> 500,n=250,MELESET
+Hospital_1,1.0,> 500,n=250,MELESET
+Hospital_1,10.0,> 500,n=250,MELESET
+Hospital_2,0.1,> 500,n=10,MELESET
+Hospital_2,0.5,> 500,n=10,MELESET
+Hospital_2,1.0,> 500,n=10,MELESET
+Hospital_2,10.0,> 500,n=10,MELESET
+Hospital_3,0.1,> 500,n=10,MELESET
+Hospital_3,0.5,> 500,n=10,MELESET
+Hospital_3,1.0,> 500,n=10,MELESET
+Hospital_3,10.0,> 500,n=10,MELESET
+Hospital_4,0.1,> 500,> 500,COCOK
+Hospital_4,0.5,> 500,> 500,COCOK
+Hospital_4,1.0,> 500,> 500,COCOK
+Hospital_4,10.0,> 500,> 500,COCOK

@@ -1,0 +1,181 @@
+Institution,Alpha,Scheme,Budget,Sim_Top1 (m̂_b),Real_Top1 (m*),Top1_Sama?,Regret_ρ_b,Andal (ρ≤1)?,Kendall_τ,Urutan_1_sd_5_Simulasi,Urutan_1_sd_5_RS_Nyata
+Hospital_0,0.1,Absolute,n=10,Fine-tune,Global+kNN,BEDA (✗),1.0,TIDAK (✗),0.2,Fine-tune > Global > Global+kNN > Local Head > Local NCM,Global+kNN > Global > Fine-tune > Local NCM > Local Head
+Hospital_0,0.1,Absolute,n=25,Fine-tune,Global+kNN,BEDA (✗),1.03,TIDAK (✗),0.4,Fine-tune > Global > Global+kNN > Local Head > Local NCM,Global+kNN > Fine-tune > Global > Local NCM > Local Head
+Hospital_0,0.1,Absolute,n=50,Fine-tune,Fine-tune,COCOK (✓),0.0,YA (✓),0.8,Fine-tune > Global > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Global+kNN > Local NCM > Local Head
+Hospital_0,0.1,Absolute,n=100,Fine-tune,Fine-tune,COCOK (✓),0.0,YA (✓),0.6,Fine-tune > Global > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Local NCM > Global+kNN > Local Head
+Hospital_0,0.1,Absolute,n=250,Fine-tune,Global+kNN,BEDA (✗),1.86,TIDAK (✗),0.0,Fine-tune > Global > Global+kNN > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,0.1,Absolute,n=500,Fine-tune,Local NCM,BEDA (✗),1.83,TIDAK (✗),-0.2,Fine-tune > Global > Global+kNN > Local Head > Local NCM,Local NCM > Global+kNN > Fine-tune > Global > Local Head
+Hospital_0,0.5,Absolute,n=10,Global,Global+kNN,BEDA (✗),0.93,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global+kNN > Global > Fine-tune > Local NCM > Local Head
+Hospital_0,0.5,Absolute,n=25,Global,Global+kNN,BEDA (✗),1.55,TIDAK (✗),0.2,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global+kNN > Fine-tune > Global > Local NCM > Local Head
+Hospital_0,0.5,Absolute,n=50,Global,Fine-tune,BEDA (✗),0.59,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Global+kNN > Local NCM > Local Head
+Hospital_0,0.5,Absolute,n=100,Global,Fine-tune,BEDA (✗),1.1,TIDAK (✗),0.4,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Local NCM > Global+kNN > Local Head
+Hospital_0,0.5,Absolute,n=250,Global,Global+kNN,BEDA (✗),3.0,TIDAK (✗),0.0,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,0.5,Absolute,n=500,Global+kNN,Local NCM,BEDA (✗),0.26,YA (✓),0.0,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local NCM > Global+kNN > Fine-tune > Global > Local Head
+Hospital_0,1.0,Absolute,n=10,Global,Global+kNN,BEDA (✗),0.93,YA (✓),0.4,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global+kNN > Global > Fine-tune > Local NCM > Local Head
+Hospital_0,1.0,Absolute,n=25,Global,Global+kNN,BEDA (✗),1.55,TIDAK (✗),0.2,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global+kNN > Fine-tune > Global > Local NCM > Local Head
+Hospital_0,1.0,Absolute,n=50,Global,Fine-tune,BEDA (✗),0.59,YA (✓),0.4,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Fine-tune > Global > Global+kNN > Local NCM > Local Head
+Hospital_0,1.0,Absolute,n=100,Global,Fine-tune,BEDA (✗),1.1,TIDAK (✗),0.2,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Fine-tune > Global > Local NCM > Global+kNN > Local Head
+Hospital_0,1.0,Absolute,n=250,Global,Global+kNN,BEDA (✗),3.0,TIDAK (✗),0.0,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,1.0,Absolute,n=500,Global+kNN,Local NCM,BEDA (✗),0.26,YA (✓),0.0,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local NCM > Global+kNN > Fine-tune > Global > Local Head
+Hospital_0,10.0,Absolute,n=10,Global,Global+kNN,BEDA (✗),0.93,YA (✓),0.6,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global+kNN > Global > Fine-tune > Local NCM > Local Head
+Hospital_0,10.0,Absolute,n=25,Global,Global+kNN,BEDA (✗),1.55,TIDAK (✗),0.2,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global+kNN > Fine-tune > Global > Local NCM > Local Head
+Hospital_0,10.0,Absolute,n=50,Global,Fine-tune,BEDA (✗),0.59,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Global+kNN > Local NCM > Local Head
+Hospital_0,10.0,Absolute,n=100,Global,Fine-tune,BEDA (✗),1.1,TIDAK (✗),0.2,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Fine-tune > Global > Local NCM > Global+kNN > Local Head
+Hospital_0,10.0,Absolute,n=250,Global,Global+kNN,BEDA (✗),3.0,TIDAK (✗),0.0,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,10.0,Absolute,n=500,Global+kNN,Local NCM,BEDA (✗),0.26,YA (✓),0.0,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local NCM > Global+kNN > Fine-tune > Global > Local Head
+Hospital_0,0.1,Proportion,10%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.6,Global+kNN > Fine-tune > Global > Local NCM > Local Head,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,0.1,Proportion,20%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.6,Global+kNN > Fine-tune > Global > Local NCM > Local Head,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,0.1,Proportion,50%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.6,Global+kNN > Fine-tune > Global > Local NCM > Local Head,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,0.5,Proportion,10%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,0.5,Proportion,20%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,0.5,Proportion,50%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,1.0,Proportion,10%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,1.0,Proportion,20%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,1.0,Proportion,50%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,10.0,Proportion,10%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,10.0,Proportion,20%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_0,10.0,Proportion,50%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Fine-tune > Global > Local Head
+Hospital_1,0.1,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_1,0.1,Absolute,n=25,Global,Fine-tune,BEDA (✗),0.14,YA (✓),0.8,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Global+kNN > Local Head > Local NCM
+Hospital_1,0.1,Absolute,n=50,Global,Fine-tune,BEDA (✗),0.5,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Local Head > Global+kNN > Local NCM
+Hospital_1,0.1,Absolute,n=100,Global,Fine-tune,BEDA (✗),0.91,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Local Head > Global+kNN > Local NCM
+Hospital_1,0.1,Absolute,n=250,Global,Local Head,BEDA (✗),1.47,TIDAK (✗),0.0,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,0.1,Absolute,n=500,Global,Local Head,BEDA (✗),2.79,TIDAK (✗),-0.2,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,0.5,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_1,0.5,Absolute,n=25,Global,Fine-tune,BEDA (✗),0.14,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Fine-tune > Global > Global+kNN > Local Head > Local NCM
+Hospital_1,0.5,Absolute,n=50,Global,Fine-tune,BEDA (✗),0.5,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Local Head > Global+kNN > Local NCM
+Hospital_1,0.5,Absolute,n=100,Global,Fine-tune,BEDA (✗),0.91,YA (✓),0.4,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Fine-tune > Global > Local Head > Global+kNN > Local NCM
+Hospital_1,0.5,Absolute,n=250,Global,Local Head,BEDA (✗),1.47,TIDAK (✗),0.0,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,0.5,Absolute,n=500,Global,Local Head,BEDA (✗),2.79,TIDAK (✗),-0.2,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,1.0,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_1,1.0,Absolute,n=25,Global,Fine-tune,BEDA (✗),0.14,YA (✓),0.8,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Global+kNN > Local Head > Local NCM
+Hospital_1,1.0,Absolute,n=50,Global,Fine-tune,BEDA (✗),0.5,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Local Head > Global+kNN > Local NCM
+Hospital_1,1.0,Absolute,n=100,Global,Fine-tune,BEDA (✗),0.91,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Local Head > Global+kNN > Local NCM
+Hospital_1,1.0,Absolute,n=250,Global,Local Head,BEDA (✗),1.47,TIDAK (✗),0.0,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,1.0,Absolute,n=500,Global+kNN,Local Head,BEDA (✗),5.48,TIDAK (✗),-0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,10.0,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_1,10.0,Absolute,n=25,Global,Fine-tune,BEDA (✗),0.14,YA (✓),0.6,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Fine-tune > Global > Global+kNN > Local Head > Local NCM
+Hospital_1,10.0,Absolute,n=50,Global,Fine-tune,BEDA (✗),0.5,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Local Head > Global+kNN > Local NCM
+Hospital_1,10.0,Absolute,n=100,Global,Fine-tune,BEDA (✗),0.91,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Fine-tune > Global > Local Head > Global+kNN > Local NCM
+Hospital_1,10.0,Absolute,n=250,Global,Local Head,BEDA (✗),1.47,TIDAK (✗),0.2,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,10.0,Absolute,n=500,Global+kNN,Local Head,BEDA (✗),5.48,TIDAK (✗),-0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,0.1,Proportion,10%,Global,Local Head,BEDA (✗),1.86,TIDAK (✗),0.0,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,0.1,Proportion,20%,Global,Local Head,BEDA (✗),2.91,TIDAK (✗),0.0,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,0.1,Proportion,50%,Global,Local Head,BEDA (✗),3.55,TIDAK (✗),0.0,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,0.5,Proportion,10%,Global+kNN,Local Head,BEDA (✗),4.4,TIDAK (✗),-0.4,Global+kNN > Global > Fine-tune > Local NCM > Local Head,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,0.5,Proportion,20%,Global+kNN,Local Head,BEDA (✗),3.83,TIDAK (✗),-0.4,Global+kNN > Global > Fine-tune > Local NCM > Local Head,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,0.5,Proportion,50%,Global+kNN,Local Head,BEDA (✗),5.36,TIDAK (✗),-0.4,Global+kNN > Global > Fine-tune > Local NCM > Local Head,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,1.0,Proportion,10%,Global+kNN,Local Head,BEDA (✗),4.4,TIDAK (✗),-0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,1.0,Proportion,20%,Global+kNN,Local Head,BEDA (✗),3.83,TIDAK (✗),-0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,1.0,Proportion,50%,Global+kNN,Local Head,BEDA (✗),5.36,TIDAK (✗),-0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,10.0,Proportion,10%,Global+kNN,Local Head,BEDA (✗),4.4,TIDAK (✗),-0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,10.0,Proportion,20%,Global+kNN,Local Head,BEDA (✗),3.83,TIDAK (✗),-0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_1,10.0,Proportion,50%,Global+kNN,Local Head,BEDA (✗),5.36,TIDAK (✗),-0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local Head > Fine-tune > Global > Global+kNN > Local NCM
+Hospital_2,0.1,Absolute,n=10,Global,Local NCM,BEDA (✗),16.34,TIDAK (✗),0.0,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Local NCM > Fine-tune > Global+kNN > Global > Local Head
+Hospital_2,0.1,Absolute,n=25,Fine-tune,Local NCM,BEDA (✗),16.21,TIDAK (✗),0.4,Fine-tune > Global > Global+kNN > Local NCM > Local Head,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.1,Absolute,n=50,Fine-tune,Local NCM,BEDA (✗),15.27,TIDAK (✗),0.4,Fine-tune > Global > Global+kNN > Local NCM > Local Head,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.1,Absolute,n=100,Fine-tune,Local NCM,BEDA (✗),14.61,TIDAK (✗),0.2,Fine-tune > Global > Global+kNN > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.1,Absolute,n=250,Fine-tune,Local NCM,BEDA (✗),22.45,TIDAK (✗),0.2,Fine-tune > Global > Global+kNN > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.1,Absolute,n=500,Fine-tune,Local NCM,BEDA (✗),19.29,TIDAK (✗),0.2,Fine-tune > Global > Global+kNN > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.5,Absolute,n=10,Global,Local NCM,BEDA (✗),16.34,TIDAK (✗),-0.2,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Local NCM > Fine-tune > Global+kNN > Global > Local Head
+Hospital_2,0.5,Absolute,n=25,Global,Local NCM,BEDA (✗),18.42,TIDAK (✗),0.2,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.5,Absolute,n=50,Global,Local NCM,BEDA (✗),16.06,TIDAK (✗),0.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.5,Absolute,n=100,Global,Local NCM,BEDA (✗),15.36,TIDAK (✗),0.2,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.5,Absolute,n=250,Global,Local NCM,BEDA (✗),23.07,TIDAK (✗),0.2,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.5,Absolute,n=500,Global+kNN,Local NCM,BEDA (✗),23.05,TIDAK (✗),-0.2,Global+kNN > Global > Fine-tune > Local NCM > Local Head,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,1.0,Absolute,n=10,Global,Local NCM,BEDA (✗),16.34,TIDAK (✗),-0.4,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global+kNN > Global > Local Head
+Hospital_2,1.0,Absolute,n=25,Global,Local NCM,BEDA (✗),18.42,TIDAK (✗),0.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,1.0,Absolute,n=50,Global,Local NCM,BEDA (✗),16.06,TIDAK (✗),-0.2,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,1.0,Absolute,n=100,Global,Local NCM,BEDA (✗),15.36,TIDAK (✗),-0.2,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,1.0,Absolute,n=250,Global,Local NCM,BEDA (✗),23.07,TIDAK (✗),-0.2,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,1.0,Absolute,n=500,Global+kNN,Local NCM,BEDA (✗),23.05,TIDAK (✗),-0.4,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,10.0,Absolute,n=10,Global,Local NCM,BEDA (✗),16.34,TIDAK (✗),-0.4,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global+kNN > Global > Local Head
+Hospital_2,10.0,Absolute,n=25,Global,Local NCM,BEDA (✗),18.42,TIDAK (✗),-0.2,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,10.0,Absolute,n=50,Global,Local NCM,BEDA (✗),16.06,TIDAK (✗),-0.2,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,10.0,Absolute,n=100,Global,Local NCM,BEDA (✗),15.36,TIDAK (✗),-0.2,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,10.0,Absolute,n=250,Global,Local NCM,BEDA (✗),23.07,TIDAK (✗),0.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,10.0,Absolute,n=500,Global+kNN,Local NCM,BEDA (✗),23.05,TIDAK (✗),-0.4,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.1,Proportion,10%,Fine-tune,Local NCM,BEDA (✗),22.34,TIDAK (✗),0.4,Fine-tune > Global > Global+kNN > Local NCM > Local Head,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.1,Proportion,20%,Fine-tune,Local NCM,BEDA (✗),22.2,TIDAK (✗),0.4,Fine-tune > Global > Global+kNN > Local NCM > Local Head,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.1,Proportion,50%,Global+kNN,Local NCM,BEDA (✗),28.28,TIDAK (✗),0.0,Global+kNN > Fine-tune > Global > Local NCM > Local Head,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.5,Proportion,10%,Global,Local NCM,BEDA (✗),22.86,TIDAK (✗),0.2,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.5,Proportion,20%,Global+kNN,Local NCM,BEDA (✗),27.92,TIDAK (✗),-0.2,Global+kNN > Global > Fine-tune > Local NCM > Local Head,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,0.5,Proportion,50%,Global+kNN,Local NCM,BEDA (✗),28.28,TIDAK (✗),-0.2,Global+kNN > Global > Fine-tune > Local NCM > Local Head,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,1.0,Proportion,10%,Global+kNN,Local NCM,BEDA (✗),27.44,TIDAK (✗),-0.4,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,1.0,Proportion,20%,Global+kNN,Local NCM,BEDA (✗),27.92,TIDAK (✗),-0.4,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,1.0,Proportion,50%,Global+kNN,Local NCM,BEDA (✗),28.28,TIDAK (✗),-0.4,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,10.0,Proportion,10%,Global+kNN,Local NCM,BEDA (✗),27.44,TIDAK (✗),-0.4,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,10.0,Proportion,20%,Global+kNN,Local NCM,BEDA (✗),27.92,TIDAK (✗),-0.4,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_2,10.0,Proportion,50%,Global+kNN,Local NCM,BEDA (✗),28.28,TIDAK (✗),-0.4,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Local NCM > Fine-tune > Global > Global+kNN > Local Head
+Hospital_3,0.1,Absolute,n=10,Fine-tune,Local Head,BEDA (✗),5.9,TIDAK (✗),-0.8,Fine-tune > Global > Global+kNN > Local NCM > Local Head,Local Head > Local NCM > Global > Global+kNN > Fine-tune
+Hospital_3,0.1,Absolute,n=25,Fine-tune,Local Head,BEDA (✗),3.58,TIDAK (✗),-0.4,Fine-tune > Global > Global+kNN > Local NCM > Local Head,Local Head > Global+kNN > Global > Fine-tune > Local NCM
+Hospital_3,0.1,Absolute,n=50,Fine-tune,Local Head,BEDA (✗),4.42,TIDAK (✗),-1.0,Fine-tune > Global > Global+kNN > Local NCM > Local Head,Local Head > Local NCM > Global+kNN > Global > Fine-tune
+Hospital_3,0.1,Absolute,n=100,Fine-tune,Local NCM,BEDA (✗),2.79,TIDAK (✗),-0.4,Fine-tune > Global > Global+kNN > Local NCM > Local Head,Local NCM > Global+kNN > Local Head > Fine-tune > Global
+Hospital_3,0.1,Absolute,n=250,Fine-tune,Global+kNN,BEDA (✗),5.47,TIDAK (✗),-0.4,Fine-tune > Global > Global+kNN > Local NCM > Local Head,Global+kNN > Local NCM > Local Head > Global > Fine-tune
+Hospital_3,0.1,Absolute,n=500,Fine-tune,Global+kNN,BEDA (✗),7.26,TIDAK (✗),-0.2,Fine-tune > Global > Global+kNN > Local NCM > Local Head,Global+kNN > Local NCM > Local Head > Fine-tune > Global
+Hospital_3,0.5,Absolute,n=10,Global,Local Head,BEDA (✗),5.73,TIDAK (✗),-0.6,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Local Head > Local NCM > Global > Global+kNN > Fine-tune
+Hospital_3,0.5,Absolute,n=25,Global,Local Head,BEDA (✗),3.52,TIDAK (✗),0.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Local Head > Global+kNN > Global > Fine-tune > Local NCM
+Hospital_3,0.5,Absolute,n=50,Global,Local Head,BEDA (✗),4.19,TIDAK (✗),-0.8,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Local Head > Local NCM > Global+kNN > Global > Fine-tune
+Hospital_3,0.5,Absolute,n=100,Global,Local NCM,BEDA (✗),2.85,TIDAK (✗),-0.8,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Local NCM > Global+kNN > Local Head > Fine-tune > Global
+Hospital_3,0.5,Absolute,n=250,Global,Global+kNN,BEDA (✗),5.35,TIDAK (✗),-0.4,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global+kNN > Local NCM > Local Head > Global > Fine-tune
+Hospital_3,0.5,Absolute,n=500,Global,Global+kNN,BEDA (✗),7.35,TIDAK (✗),-0.4,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global+kNN > Local NCM > Local Head > Fine-tune > Global
+Hospital_3,1.0,Absolute,n=10,Global,Local Head,BEDA (✗),5.73,TIDAK (✗),-0.4,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Local Head > Local NCM > Global > Global+kNN > Fine-tune
+Hospital_3,1.0,Absolute,n=25,Global,Local Head,BEDA (✗),3.52,TIDAK (✗),0.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Local Head > Global+kNN > Global > Fine-tune > Local NCM
+Hospital_3,1.0,Absolute,n=50,Global,Local Head,BEDA (✗),4.19,TIDAK (✗),-0.6,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Local Head > Local NCM > Global+kNN > Global > Fine-tune
+Hospital_3,1.0,Absolute,n=100,Global,Local NCM,BEDA (✗),2.85,TIDAK (✗),-0.6,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local NCM > Global+kNN > Local Head > Fine-tune > Global
+Hospital_3,1.0,Absolute,n=250,Global,Global+kNN,BEDA (✗),5.35,TIDAK (✗),-0.2,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Local Head > Global > Fine-tune
+Hospital_3,1.0,Absolute,n=500,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),-0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Local Head > Fine-tune > Global
+Hospital_3,10.0,Absolute,n=10,Global,Local Head,BEDA (✗),5.73,TIDAK (✗),-0.2,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local Head > Local NCM > Global > Global+kNN > Fine-tune
+Hospital_3,10.0,Absolute,n=25,Global,Local Head,BEDA (✗),3.52,TIDAK (✗),0.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Local Head > Global+kNN > Global > Fine-tune > Local NCM
+Hospital_3,10.0,Absolute,n=50,Global,Local Head,BEDA (✗),4.19,TIDAK (✗),-0.6,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Local Head > Local NCM > Global+kNN > Global > Fine-tune
+Hospital_3,10.0,Absolute,n=100,Global,Local NCM,BEDA (✗),2.85,TIDAK (✗),-0.6,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Local NCM > Global+kNN > Local Head > Fine-tune > Global
+Hospital_3,10.0,Absolute,n=250,Global,Global+kNN,BEDA (✗),5.35,TIDAK (✗),-0.2,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Local Head > Global > Fine-tune
+Hospital_3,10.0,Absolute,n=500,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),-0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Local Head > Fine-tune > Global
+Hospital_3,0.1,Proportion,10%,Global,Global+kNN,BEDA (✗),13.29,TIDAK (✗),-0.2,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global+kNN > Local NCM > Local Head > Global > Fine-tune
+Hospital_3,0.1,Proportion,20%,Global,Global+kNN,BEDA (✗),16.23,TIDAK (✗),-0.2,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global+kNN > Local NCM > Local Head > Global > Fine-tune
+Hospital_3,0.1,Proportion,50%,Fine-tune,Global+kNN,BEDA (✗),17.72,TIDAK (✗),-0.8,Fine-tune > Global > Local NCM > Global+kNN > Local Head,Global+kNN > Local Head > Local NCM > Global > Fine-tune
+Hospital_3,0.5,Proportion,10%,Global,Global+kNN,BEDA (✗),13.29,TIDAK (✗),0.0,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global+kNN > Local NCM > Local Head > Global > Fine-tune
+Hospital_3,0.5,Proportion,20%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.2,Global+kNN > Global > Fine-tune > Local NCM > Local Head,Global+kNN > Local NCM > Local Head > Global > Fine-tune
+Hospital_3,0.5,Proportion,50%,Global,Global+kNN,BEDA (✗),17.54,TIDAK (✗),-0.4,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global+kNN > Local Head > Local NCM > Global > Fine-tune
+Hospital_3,1.0,Proportion,10%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.0,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Local Head > Global > Fine-tune
+Hospital_3,1.0,Proportion,20%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.0,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Local Head > Global > Fine-tune
+Hospital_3,1.0,Proportion,50%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local Head > Local NCM > Global > Fine-tune
+Hospital_3,10.0,Proportion,10%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.0,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Local Head > Global > Fine-tune
+Hospital_3,10.0,Proportion,20%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.0,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local NCM > Local Head > Global > Fine-tune
+Hospital_3,10.0,Proportion,50%,Global+kNN,Global+kNN,COCOK (✓),0.0,YA (✓),0.2,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global+kNN > Local Head > Local NCM > Global > Fine-tune
+Hospital_4,0.1,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,0.1,Absolute,n=25,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Global+kNN > Fine-tune > Local Head > Local NCM
+Hospital_4,0.1,Absolute,n=50,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,0.1,Absolute,n=100,Global,Global,COCOK (✓),0.0,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global > Global+kNN > Fine-tune > Local Head > Local NCM
+Hospital_4,0.1,Absolute,n=250,Global,Global,COCOK (✓),0.0,YA (✓),0.6,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global > Global+kNN > Fine-tune > Local Head > Local NCM
+Hospital_4,0.1,Absolute,n=500,Global,Global,COCOK (✓),0.0,YA (✓),0.6,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,0.5,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,0.5,Absolute,n=25,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global > Global+kNN > Fine-tune > Local Head > Local NCM
+Hospital_4,0.5,Absolute,n=50,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,0.5,Absolute,n=100,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Global+kNN > Fine-tune > Local Head > Local NCM
+Hospital_4,0.5,Absolute,n=250,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Global+kNN > Fine-tune > Local Head > Local NCM
+Hospital_4,0.5,Absolute,n=500,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,1.0,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,1.0,Absolute,n=25,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Global+kNN > Fine-tune > Local Head > Local NCM
+Hospital_4,1.0,Absolute,n=50,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,1.0,Absolute,n=100,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global > Global+kNN > Fine-tune > Local Head > Local NCM
+Hospital_4,1.0,Absolute,n=250,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global > Global+kNN > Fine-tune > Local Head > Local NCM
+Hospital_4,1.0,Absolute,n=500,Global,Global,COCOK (✓),0.0,YA (✓),0.6,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,10.0,Absolute,n=10,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Global+kNN > Fine-tune > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,10.0,Absolute,n=25,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Global+kNN > Fine-tune > Local Head > Local NCM
+Hospital_4,10.0,Absolute,n=50,Global,Global,COCOK (✓),0.0,YA (✓),1.0,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,10.0,Absolute,n=100,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Fine-tune > Global+kNN > Local Head > Local NCM,Global > Global+kNN > Fine-tune > Local Head > Local NCM
+Hospital_4,10.0,Absolute,n=250,Fine-tune,Global,BEDA (✗),1.15,TIDAK (✗),0.4,Fine-tune > Global+kNN > Global > Local Head > Local NCM,Global > Global+kNN > Fine-tune > Local Head > Local NCM
+Hospital_4,10.0,Absolute,n=500,Global+kNN,Global,BEDA (✗),1.16,TIDAK (✗),0.4,Global+kNN > Fine-tune > Global > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,0.1,Proportion,10%,Global,Global,COCOK (✓),0.0,YA (✓),0.4,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Local Head > Global+kNN > Local NCM
+Hospital_4,0.1,Proportion,20%,Global,Global,COCOK (✓),0.0,YA (✓),0.6,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,0.1,Proportion,50%,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+Hospital_4,0.5,Proportion,10%,Global,Global,COCOK (✓),0.0,YA (✓),0.4,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Local Head > Global+kNN > Local NCM
+Hospital_4,0.5,Proportion,20%,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Fine-tune > Global+kNN > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,0.5,Proportion,50%,Global,Global,COCOK (✓),0.0,YA (✓),0.8,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+Hospital_4,1.0,Proportion,10%,Global,Global,COCOK (✓),0.0,YA (✓),0.4,Global > Global+kNN > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Local Head > Global+kNN > Local NCM
+Hospital_4,1.0,Proportion,20%,Global+kNN,Global,BEDA (✗),1.9,TIDAK (✗),0.4,Global+kNN > Global > Fine-tune > Local NCM > Local Head,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,1.0,Proportion,50%,Global+kNN,Global,BEDA (✗),2.87,TIDAK (✗),0.4,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local NCM > Local Head
+Hospital_4,10.0,Proportion,10%,Global+kNN,Global,BEDA (✗),1.75,TIDAK (✗),0.2,Global+kNN > Fine-tune > Global > Local Head > Local NCM,Global > Fine-tune > Local Head > Global+kNN > Local NCM
+Hospital_4,10.0,Proportion,20%,Global+kNN,Global,BEDA (✗),1.9,TIDAK (✗),0.6,Global+kNN > Global > Fine-tune > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local Head > Local NCM
+Hospital_4,10.0,Proportion,50%,Global+kNN,Global,BEDA (✗),2.87,TIDAK (✗),0.2,Global+kNN > Fine-tune > Global > Local Head > Local NCM,Global > Fine-tune > Global+kNN > Local NCM > Local Head

@@ -1,0 +1,9 @@
+Budget_Scheme,Dirichlet_Alpha,First_Reliable_n (ρ≤1.0),Consistent_Reliable_n_min,Best_Budget_Point,Min_Mean_Regret_BA,Max_Top1_Match_%,Max_Kendall_Tau
+Absolute,0.1,Belum tercapai,Belum tercapai,n=10,3.83,33.3,0.302
+Absolute,0.5,Belum tercapai,Belum tercapai,n=100,4.17,26.7,0.32
+Absolute,1.0,Belum tercapai,Belum tercapai,n=100,4.56,33.3,0.286
+Absolute,10.0,Belum tercapai,Belum tercapai,n=100,4.44,33.3,0.299
+Proportion,0.1,Belum tercapai,Belum tercapai,20%,7.75,40.0,0.2
+Proportion,0.5,Belum tercapai,Belum tercapai,20%,7.32,46.7,0.067
+Proportion,1.0,Belum tercapai,Belum tercapai,10%,6.52,46.7,0.08
+Proportion,10.0,Belum tercapai,Belum tercapai,20%,6.73,40.0,0.013
